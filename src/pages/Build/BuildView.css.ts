@@ -31,7 +31,7 @@ export const buildViewItemStyle = style({
   justifyContent: "space-between",
   gap: "0.25rem 1rem",
   paddingBlock: "0.75rem",
-  borderTop: `3px solid ${vars.colour.secondary}`,
+  borderTop: `3px solid ${vars.colour.primary}`,
 });
 
 export const buildViewItemNameStyle = style({

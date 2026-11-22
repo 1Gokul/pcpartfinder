@@ -9,24 +9,36 @@ import {
   mobileMenuButtonStyle,
   mobileNavContainerStyle,
   mobileNavLinkStyle,
+  themeToggleStyle,
 } from "./Header.css";
 import logo from "../../assets/logo.svg";
 import { navLinks } from "./constants";
-import { MenuIcon, XIcon } from "lucide-react";
+import { MenuIcon, MoonStar, Sun, XIcon } from "lucide-react";
+import { getPreferredTheme, setTheme, type Theme } from "../../utils/theme";
 
 export function Header() {
   const [isMobileNavOpen, setIsMobileNavOpen] = useState(false);
+  const [theme, setThemeState] = useState<Theme>(getPreferredTheme);
   const [location] = useLocation();
   const [searchParams] = useSearchParams();
 
   /**
-   * The header becomes compact (logo removed, nav centered) on the /search page
+   * The header becomes compact (logo removed, nav aligned right) on the /search page
    * if the user has not searched for anything yet
    */
   const isCompact = location === "/search" && !searchParams.get("query");
+  const visibleNavLinks = isCompact
+    ? navLinks.filter(({ title }) => title !== "Search")
+    : navLinks;
 
   const toggleMobileNav = () => {
     setIsMobileNavOpen((prev) => !prev);
+  };
+
+  const toggleColourTheme = () => {
+    const nextTheme = theme === "dark" ? "light" : "dark";
+    setTheme(nextTheme);
+    setThemeState(nextTheme);
   };
 
   return (
@@ -35,7 +47,7 @@ export function Header() {
         {!isCompact && <img src={logo} className={headerLogoStyle} />}
 
         <div className={desktopNavStyle}>
-          {navLinks.map(({ title, route }) => (
+          {visibleNavLinks.map(({ title, route }) => (
             <Link key={`navlink-${title}`} href={route} className={desktopNavLinkStyle}>
               {title}
             </Link>
@@ -50,10 +62,18 @@ export function Header() {
         >
           {isMobileNavOpen ? <XIcon width="2rem" /> : <MenuIcon width="2rem" />}
         </button>
+
+        <button
+          className={themeToggleStyle}
+          onClick={toggleColourTheme}
+          aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} mode`}
+        >
+          {theme === "dark" ? <MoonStar width="1.5rem" /> : <Sun width="1.5rem" />}
+        </button>
       </div>
 
       <nav className={mobileNavContainerStyle[isMobileNavOpen ? "open" : "default"]}>
-        {navLinks.map(({ title, route }) => (
+        {visibleNavLinks.map(({ title, route }) => (
           <Link
             key={`mobile-navlink-${title}`}
             href={route}

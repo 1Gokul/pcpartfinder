@@ -91,6 +91,7 @@ const deleteButtonStyleBase = style([
   {
     backgroundColor: "transparent",
     color: vars.colour.primary,
+    borderColor: vars.colour.primary,
     display: "flex",
     alignItems: "center",
     padding: "0.25rem 0.5rem",

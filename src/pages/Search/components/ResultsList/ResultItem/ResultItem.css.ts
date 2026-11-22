@@ -9,7 +9,7 @@ const ResultItemContainerStyleBase = style({
   boxShadow: `0.5rem 0.5rem 0 ${vars.colour.shadow}`,
   borderWidth: "0 3px",
   borderStyle: "solid",
-  borderColor: vars.colour.secondary,
+  borderColor: vars.colour.primary,
   fontWeight: 500,
   selectors: {
     "&:first-child": {
@@ -159,7 +159,7 @@ export const resultItemAddToBuildButtonStyle = style({
   },
   ":hover": {
     backgroundColor: vars.colour.accentHover,
-    borderColor: vars.colour.secondary,
+    borderColor: vars.colour.primary,
   },
   ":active": {
     backgroundColor: vars.colour.accentHover,

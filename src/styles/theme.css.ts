@@ -88,7 +88,7 @@ const lightColour = {
 
 const darkColour = {
   primary: "#EEFCF3",
-  secondary: "#BAF3CE",
+  secondary: "#CBF6DA",
   bg: "#031109",
   inputBg: "",
   accent: "#1E4D30",

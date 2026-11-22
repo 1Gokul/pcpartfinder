@@ -33,7 +33,7 @@ export const categoryCardStyle = style({
   minHeight: "8rem",
   flexDirection: "column",
   justifyContent: "space-between",
-  border: `3px solid ${vars.colour.secondary}`,
+  border: `3px solid ${vars.colour.primary}`,
   backgroundColor: vars.colour.inputBg,
   boxShadow: `0.45rem 0.45rem 0 ${vars.colour.shadow}`,
   padding: "1.25rem",

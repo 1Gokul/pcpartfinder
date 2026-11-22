@@ -26,7 +26,7 @@ export const SelectTriggerStyle = style({
   margin: 0,
   outline: 0,
   border: "3px solid",
-  borderColor: vars.colour.secondary,
+  borderColor: vars.colour.primary,
   backgroundColor: vars.colour.inputBg,
   fontFamily: "inherit",
   fontSize: "1rem",
@@ -78,7 +78,7 @@ export const SelectPositionerStyle = style({
 export const SelectPopupStyle = style({
   boxSizing: "border-box",
   outline: 0,
-  border: `3px solid ${vars.colour.secondary}`,
+  border: `3px solid ${vars.colour.primary}`,
   backgroundColor: vars.colour.inputBg,
   backgroundClip: "padding-box",
   color: vars.colour.primary,

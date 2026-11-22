@@ -16,7 +16,7 @@ const headerContainerStyleBase = style({
   height: "5rem",
   width: "100%",
   borderWidth: "3px",
-  borderColor: vars.colour.secondary,
+  borderColor: vars.colour.primary,
   borderStyle: "solid",
 
   "@media": {
@@ -30,9 +30,9 @@ export const headerContainerStyle = styleVariants({
   default: [headerContainerStyleBase],
   /**
    * Used on the /search page when no search has been made yet.
-   * the logo is removed and the header is centered.
+   * the logo is removed and the header is aligned to the right.
    */
-  compact: [headerContainerStyleBase, { width: "fit-content", marginInline: "auto" }],
+  compact: [headerContainerStyleBase, { width: "fit-content", marginInline: "auto 0" }],
 });
 
 export const mobileMenuButtonStyle = style({
@@ -43,7 +43,7 @@ export const mobileMenuButtonStyle = style({
   width: "100%",
   height: "100%",
   backgroundColor: "transparent",
-  borderLeft: `2px solid ${vars.colour.secondary}`,
+  borderLeft: `2px solid ${vars.colour.primary}`,
 
   ":hover": {
     backgroundColor: vars.colour.accentHover,
@@ -71,7 +71,7 @@ const mobileNavContainerStyleBase = style({
   width: "100%",
   maxHeight: "0",
   backgroundColor: vars.colour.bg,
-  borderColor: vars.colour.secondary,
+  borderColor: vars.colour.primary,
   borderStyle: "solid",
   borderWidth: "0 2px",
 
@@ -102,6 +102,29 @@ export const mobileNavLinkStyle = style({
   padding: "1rem",
 });
 
+export const themeToggleStyle = style({
+  display: "flex",
+  alignItems: "center",
+  justifyContent: "center",
+  flexShrink: 0,
+  width: "4rem",
+  height: "100%",
+  color: vars.colour.primary,
+  borderLeft: `2px solid ${vars.colour.primary}`,
+  ":hover": {
+    backgroundColor: vars.colour.accentHover,
+  },
+  ":active": {
+    backgroundColor: vars.colour.accentHover,
+  },
+  "@media": {
+    [breakpoints.tablet]: {
+      width: "5rem",
+      borderLeftWidth: "3px",
+    },
+  },
+});
+
 export const headerLogoStyle = style({
   margin: "0 1.5rem",
   width: "100%",
@@ -119,6 +142,7 @@ export const headerLogoStyle = style({
 export const desktopNavStyle = style({
   display: "flex",
   height: "100%",
+  marginLeft: "auto",
 });
 
 export const desktopNavLinkStyle = style({
@@ -129,7 +153,7 @@ export const desktopNavLinkStyle = style({
   fontWeight: "500",
   textAlign: "center",
   width: "7rem",
-  borderColor: vars.colour.secondary,
+  borderColor: vars.colour.primary,
   borderStyle: "solid",
   borderWidth: "0 3px 0 0",
   ":first-child": {

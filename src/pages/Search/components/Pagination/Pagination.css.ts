@@ -25,7 +25,7 @@ export const paginationGridStyle = styleVariants({
 const paginationButtonBaseStyle = style({
   textAlign: "center",
   boxShadow: `0.2rem 0.2rem 0 ${vars.colour.shadow}`,
-  border: `3px solid ${vars.colour.secondary}`,
+  border: `3px solid ${vars.colour.primary}`,
   fontFamily: fonts.mono,
   ":hover": {
     transform: "translate(-2px, -2px)",
@@ -87,7 +87,7 @@ export const paginationAndFilterContainerStyle = styleVariants({
       backgroundColor: vars.colour.bg,
       "@media": {
         [breakpoints.desktop]: {
-          borderBottom: `3px solid ${vars.colour.secondary}`,
+          borderBottom: `3px solid ${vars.colour.primary}`,
           paddingInline: "0.5rem",
         },
       },

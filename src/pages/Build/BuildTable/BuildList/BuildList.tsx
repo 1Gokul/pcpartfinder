@@ -75,24 +75,24 @@ export function BuildList() {
                             {isItemGoingToBeRemoved && (
                               <button
                                 type="button"
-                                className={deleteButtonStyle["cancel"]}
-                                onClick={() => setBuildItemToBeRemoved(null)}
+                                className={deleteButtonStyle["confirm"]}
+                                onClick={() => handleDeleteClick(category, index)}
                               >
-                                <XIcon className={buildIconStyle} />
+                                <CheckIcon className={buildIconStyle} />
                               </button>
                             )}
                             <button
                               type="button"
                               className={
-                                deleteButtonStyle[isItemGoingToBeRemoved ? "confirm" : "delete"]
+                                deleteButtonStyle[isItemGoingToBeRemoved ? "cancel" : "delete"]
                               }
-                              onClick={() => handleDeleteClick(category, index)}
+                              onClick={() =>
+                                isItemGoingToBeRemoved
+                                  ? setBuildItemToBeRemoved(null)
+                                  : handleDeleteClick(category, index)
+                              }
                             >
-                              {isItemGoingToBeRemoved ? (
-                                <CheckIcon className={buildIconStyle} />
-                              ) : (
-                                <XIcon className={buildIconStyle} />
-                              )}
+                              <XIcon className={buildIconStyle} />
                             </button>
                           </div>
                         </div>
