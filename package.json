@@ -39,5 +39,6 @@
     "oxlint": "^1.51.0",
     "typescript": "~5.9.3",
     "vite": "^7.1.7"
-  }
+  },
+  "packageManager": "pnpm@11.14.0"
 }
