@@ -91,7 +91,7 @@ const darkColour = {
   inputBg: "",
   accent: "#1E4D30",
   accentHover: "#2E7D4F",
-  accentTextHover: '#B9F3CE',
+  accentTextHover: "#B9F3CE",
   paper: "#2F3337",
   red: "#FF5C61",
   redHover: "#FF7A7E",
@@ -177,9 +177,33 @@ globalStyle("*", {
   MozOsxFontSmoothing: "grayscale",
 });
 
+globalStyle("*, *::before, *::after", {
+  boxSizing: "border-box",
+});
+
 globalStyle("a", {
-  all: "unset",
+  color: "inherit",
+  textDecoration: "none",
   cursor: "pointer",
+});
+
+globalStyle(
+  "a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, [tabindex]:focus-visible",
+  {
+    outline: `3px solid ${vars.colour.accentTextHover}`,
+    outlineOffset: "2px",
+  },
+);
+
+globalStyle("*, *::before, *::after", {
+  "@media": {
+    "(prefers-reduced-motion: reduce)": {
+      animationDuration: "0.01ms",
+      animationIterationCount: "1",
+      transitionDuration: "0.01ms",
+      scrollBehavior: "auto",
+    },
+  },
 });
 
 globalStyle("p", {

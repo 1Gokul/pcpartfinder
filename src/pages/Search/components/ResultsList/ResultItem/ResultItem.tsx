@@ -12,6 +12,7 @@ import { useAtom } from "jotai";
 import { buildAtom, newBuildItemIdAtom } from "../../../../../atoms/build";
 import { useLocation } from "wouter";
 import { categoryLimits } from "../../../../../constants/categories";
+import { visuallyHidden } from "../../../../../styles/common.css";
 
 export function ResultItem({ data }: { data: SearchResultItem }) {
   const [build, setBuild] = useAtom(buildAtom);
@@ -80,13 +81,18 @@ export function ResultItem({ data }: { data: SearchResultItem }) {
         <button
           type="button"
           className={resultItemAddToBuildButtonStyle}
+          aria-label={
+            instancesOfCurrentItemInBuild < categoryLimits[data.category]
+              ? `${data.name} is in your build. Add another`
+              : `${data.name} is in your build. View build`
+          }
           onClick={() =>
             instancesOfCurrentItemInBuild < categoryLimits[data.category]
               ? handleAddToBuild()
               : navigate("/build")
           }
         >
-          <Check size={16} />
+          <Check size={16} aria-hidden="true" />
           Added
           {instancesOfCurrentItemInBuild > 1 ? ` (${instancesOfCurrentItemInBuild})` : ""}
         </button>
@@ -94,15 +100,24 @@ export function ResultItem({ data }: { data: SearchResultItem }) {
     }
 
     return (
-      <button type="button" onClick={handleAddToBuild} className={resultItemAddToBuildButtonStyle}>
+      <button
+        type="button"
+        onClick={handleAddToBuild}
+        aria-label={
+          incomingBuildItemId === data.id
+            ? `Confirm replacing the existing item with ${data.name}`
+            : `Add ${data.name} to build`
+        }
+        className={resultItemAddToBuildButtonStyle}
+      >
         {incomingBuildItemId === data.id ? (
           <>
-            <Check size={16} />
+            <Check size={16} aria-hidden="true" />
             Replace
           </>
         ) : (
           <>
-            <Plus size={16} />
+            <Plus size={16} aria-hidden="true" />
             Build
           </>
         )}
@@ -113,11 +128,14 @@ export function ResultItem({ data }: { data: SearchResultItem }) {
   return (
     <>
       {incomingBuildItemId === data.id && (
-        <div className={ResultItemReplacementText["incoming"]}>Incoming</div>
+        <div className={ResultItemReplacementText["incoming"]} role="status">
+          Incoming
+        </div>
       )}
       <div className={ResultItemContainerStyle[getContainerVariant()]}>
         <a href={data.link} target="_blank" rel="noopener" className={ResultItemLinkStyle}>
           {data.name}
+          <span className={visuallyHidden}> (opens in a new tab)</span>
         </a>
 
         <div className={ResultItemDetailGridStyle}>
@@ -143,6 +161,7 @@ export function ResultItem({ data }: { data: SearchResultItem }) {
               className={ResultItemLinkStyle}
             >
               {buildItemToBeReplacedFirst.name}
+              <span className={visuallyHidden}> (opens in a new tab)</span>
             </a>
             <div className={ResultItemDetailGridStyle}>
               <span className="result-store">{buildItemToBeReplacedFirst.store}</span>
@@ -155,9 +174,10 @@ export function ResultItem({ data }: { data: SearchResultItem }) {
               <button
                 type="button"
                 onClick={() => setIncomingBuildItemId(null)}
+                aria-label={`Cancel replacing with ${data.name}`}
                 className={resultItemAddToBuildButtonStyle}
               >
-                <XIcon size={16} /> Cancel
+                <XIcon size={16} aria-hidden="true" /> Cancel
               </button>
             </div>
           </div>

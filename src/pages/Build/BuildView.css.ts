@@ -34,6 +34,12 @@ export const buildViewItemStyle = style({
   borderTop: `3px solid ${vars.colour.primary}`,
 });
 
+export const buildViewItemListStyle = style({
+  margin: 0,
+  padding: 0,
+  listStyle: "none",
+});
+
 export const buildViewItemNameStyle = style({
   fontWeight: 600,
   lineHeight: 1.35,

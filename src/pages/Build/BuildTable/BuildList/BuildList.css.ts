@@ -22,6 +22,12 @@ export const hideOnMobileStyle = style({
   },
 });
 
+export const buildListStyle = style({
+  margin: 0,
+  padding: 0,
+  listStyle: "none",
+});
+
 export const buildItemRowStyle = styleVariants({
   empty: [
     buildItemRowStyleBase,

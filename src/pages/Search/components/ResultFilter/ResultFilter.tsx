@@ -40,6 +40,7 @@ export function ResultFilter({ totalResults }: { totalResults: number }) {
   return (
     <div className={resultFilterContainerStyle}>
       <Select
+        label="Filter by store"
         multiple
         value={newStoresList}
         onOpenChange={handleSetStoresList}
@@ -49,7 +50,9 @@ export function ResultFilter({ totalResults }: { totalResults: number }) {
       />
       {!!totalResults && (
         <button
+          type="button"
           className={SortButtonStyle}
+          aria-label={`Sort by price, ${ascendingSort ? "descending" : "ascending"}`}
           onClick={() =>
             setSearchParams((prev) => {
               prev.set("sort", ascendingSort ? "dsc" : "asc");
@@ -59,9 +62,9 @@ export function ResultFilter({ totalResults }: { totalResults: number }) {
         >
           Price
           {ascendingSort ? (
-            <ChevronUp strokeWidth={1.5} size={20} />
+            <ChevronUp strokeWidth={1.5} size={20} aria-hidden="true" />
           ) : (
-            <ChevronDown strokeWidth={1.5} size={20} />
+            <ChevronDown strokeWidth={1.5} size={20} aria-hidden="true" />
           )}
         </button>
       )}

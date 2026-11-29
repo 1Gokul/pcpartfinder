@@ -33,6 +33,15 @@ const buildActionButtonStyle = style([
       backgroundColor: vars.colour.accent,
       boxShadow: `0.2rem 0.2rem 0 ${vars.colour.shadow}`,
     },
+    selectors: {
+      '&[aria-disabled="true"]': {
+        cursor: "not-allowed",
+        opacity: 0.45,
+        transform: "none",
+        backgroundColor: vars.colour.accent,
+        boxShadow: `0.2rem 0.2rem 0 ${vars.colour.shadow}`,
+      },
+    },
     "@media": {
       [breakpoints.tablet]: {
         fontSize: "1.125rem",
@@ -56,6 +65,15 @@ export const copyMarkdownButtonStyle = style([
       transform: "none",
       backgroundColor: "transparent",
       boxShadow: `0.2rem 0.2rem 0 ${vars.colour.shadow}`,
+    },
+    selectors: {
+      '&[aria-disabled="true"]': {
+        cursor: "not-allowed",
+        opacity: 0.45,
+        transform: "none",
+        backgroundColor: "transparent",
+        boxShadow: `0.2rem 0.2rem 0 ${vars.colour.shadow}`,
+      },
     },
   },
 ]);

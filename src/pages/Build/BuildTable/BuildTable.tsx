@@ -22,7 +22,7 @@ export function BuildTable() {
   const buildNameContainsProfanity = containsProfanity(buildName);
 
   return (
-    <section className={buildTableContainerStyle}>
+    <div className={buildTableContainerStyle}>
       <div className={buildTableStyle}>
         <label htmlFor="build-name" className={visuallyHidden}>
           Build name
@@ -37,13 +37,21 @@ export function BuildTable() {
           maxLength={15}
           className={buildNameInputStyle[buildNameContainsProfanity ? "invalid" : "default"]}
           aria-invalid={buildNameContainsProfanity}
+          aria-describedby={buildNameContainsProfanity ? "build-name-error" : undefined}
         />
+        {buildNameContainsProfanity && (
+          <p id="build-name-error" role="alert" className={visuallyHidden}>
+            Remove profanity from the build name.
+          </p>
+        )}
 
         <BuildList />
 
-        <div className={starSeparator}>{stars}</div>
+        <div className={starSeparator} aria-hidden="true">
+          {stars}
+        </div>
 
-        <section className={totalCostStyle}>
+        <p className={totalCostStyle}>
           <span className="total-title">Total:</span>
 
           <span className={buildLargePriceStyle}>
@@ -53,7 +61,7 @@ export function BuildTable() {
                 .reduce((acc, curr) => acc + (curr?.price ?? 0), 0)
                 .toLocaleString("en-IN")}
           </span>
-        </section>
+        </p>
         <p className={compatibilityDisclaimerStyle}>
           Please read about compatibility of motherboards and CPUs before finalizing your build.
           First check the type of CPU socket that the motherboard supports for eg. AMD Socket AM5 /
@@ -65,10 +73,16 @@ export function BuildTable() {
             rel="noreferrer"
           >
             An example
-            <ArrowUpRight size={20} strokeWidth={1} style={{ marginTop: "0.1rem" }} />
+            <span className={visuallyHidden}> (opens in a new tab)</span>
+            <ArrowUpRight
+              size={20}
+              strokeWidth={1}
+              style={{ marginTop: "0.1rem" }}
+              aria-hidden="true"
+            />
           </a>
         </p>
       </div>
-    </section>
+    </div>
   );
 }

@@ -4,7 +4,6 @@ import { MotherboardIcon } from "../assets/MotherboardIcon";
 
 type CategoryCopy = { title: string; icon: LucideIcon | typeof MotherboardIcon };
 
-
 export const Categories = [
   "GPU",
   "CPU",

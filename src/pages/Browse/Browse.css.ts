@@ -19,6 +19,9 @@ export const categoryGridStyle = style({
   display: "grid",
   gridTemplateColumns: "1fr",
   gap: "1rem",
+  margin: 0,
+  padding: 0,
+  listStyle: "none",
   "@media": {
     [breakpoints.tablet]: {
       gridTemplateColumns: "repeat(2, minmax(0, 1fr))",
@@ -29,9 +32,16 @@ export const categoryGridStyle = style({
   },
 });
 
+export const categoryItemStyle = style({
+  display: "flex",
+});
+
 export const categoryCardStyle = style({
   display: "flex",
-  minHeight: "8rem",
+  flex: 1,
+  width: "100%",
+  // 8rem of content plus vertical padding and borders, since box-sizing is border-box.
+  minHeight: "calc(8rem + 2.5rem + 6px)",
   flexDirection: "column",
   justifyContent: "space-between",
   border: `3px solid ${vars.colour.primary}`,

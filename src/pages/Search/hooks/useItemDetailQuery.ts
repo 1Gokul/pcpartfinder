@@ -10,10 +10,11 @@ export const useItemDetailQuery = (id: string, enabled: boolean) =>
       const response = await doFetch<ItemDetail>("/item/" + id);
       return {
         ...response,
-        priceHistoryChartData: Object.entries(response.priceHistory).map(
-          ([date, price]) => ({ date, price })
-        )
+        priceHistoryChartData: Object.entries(response.priceHistory).map(([date, price]) => ({
+          date,
+          price,
+        })),
       };
     },
-    enabled
+    enabled,
   });

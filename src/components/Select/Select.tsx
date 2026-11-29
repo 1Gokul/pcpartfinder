@@ -25,17 +25,17 @@ function renderValue(selected: string[]) {
 }
 
 export function Select<Value, Multiple extends boolean | undefined = false>(
-  props: BSelect.Root.Props<Value, Multiple>,
+  props: BSelect.Root.Props<Value, Multiple> & { label?: string },
 ): React.JSX.Element {
+  const { label, ...selectProps } = props;
+
   return (
     <div className={DropdownFieldStyle}>
-      <BSelect.Root {...props}>
-        <BSelect.Trigger className={SelectTriggerStyle}>
-          <BSelect.Value className={SelectValueStyle}>
-            {renderValue}
-          </BSelect.Value>
+      <BSelect.Root {...selectProps}>
+        <BSelect.Trigger className={SelectTriggerStyle} aria-label={label}>
+          <BSelect.Value className={SelectValueStyle}>{renderValue}</BSelect.Value>
           <BSelect.Icon>
-            <ChevronsUpDown strokeWidth={1.5} size={15} />
+            <ChevronsUpDown strokeWidth={1.5} size={15} aria-hidden="true" />
           </BSelect.Icon>
         </BSelect.Trigger>
         <BSelect.Portal>
@@ -46,17 +46,17 @@ export function Select<Value, Multiple extends boolean | undefined = false>(
           >
             <BSelect.Popup className={SelectPopupStyle}>
               <BSelect.List className={SelectListStyle}>
-                {Object.entries(props?.items ?? {}).map(([label, value]) => (
+                {Object.entries(selectProps?.items ?? {}).map(([label, value]) => (
                   <BSelect.Item key={label} value={value} className={SelectItemStyle}>
                     <BSelect.ItemIndicator className={SelectItemIndicatorStyle}>
-                      <Check strokeWidth={1.5} size='1rem' />
+                      <Check strokeWidth={1.5} size="1rem" aria-hidden="true" />
                     </BSelect.ItemIndicator>
                     <BSelect.ItemText className={SelectItemTextStyle}>{label}</BSelect.ItemText>
                   </BSelect.Item>
                 ))}
               </BSelect.List>
               <BSelect.ScrollDownArrow className={SelectScrollArrowStyle}>
-                <ChevronDown strokeWidth={1.5} />
+                <ChevronDown strokeWidth={1.5} aria-hidden="true" />
               </BSelect.ScrollDownArrow>
             </BSelect.Popup>
           </BSelect.Positioner>

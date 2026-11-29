@@ -1,6 +1,6 @@
 import { style } from "@vanilla-extract/css";
 
-/** 
+/**
  * Done for accessibility; check the link below
  * https://www.w3.org/WAI/tutorials/forms/labels/#hiding-label-text
  */

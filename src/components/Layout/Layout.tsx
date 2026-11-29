@@ -6,13 +6,16 @@ import { DesignSystem } from "../../pages/DesignSystem/DesignSystem";
 import { Search } from "../../pages/Search/Search";
 import { Footer } from "../Footer/Footer";
 import { Header } from "../Header/Header";
-import { layoutBodyStyle, layoutContainerStyle } from "./Layout.css";
+import { layoutBodyStyle, layoutContainerStyle, skipLinkStyle } from "./Layout.css";
 
 export function Layout() {
   return (
     <div className={layoutContainerStyle}>
+      <a href="#main-content" className={skipLinkStyle}>
+        Skip to content
+      </a>
       <Header />
-      <main className={layoutBodyStyle}>
+      <main id="main-content" tabIndex={-1} className={layoutBodyStyle}>
         <Switch>
           <Route path="/search" component={Search} />
           <Route path="/browse" component={Browse} />

@@ -3,7 +3,9 @@ import { skeletonStyle } from "../../../../styles/skeleton.css";
 import { breakpoints, vars } from "../../../../styles/theme.css";
 
 export const resultListContainerStyle = style({
-  marginBottom: "2rem",
+  margin: "0 0 2rem",
+  padding: 0,
+  listStyle: "none",
   boxShadow: `0.5rem 0.5rem 0 ${vars.colour.shadow}`,
 });
 

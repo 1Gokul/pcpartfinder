@@ -49,10 +49,10 @@ export function Pagination({
       return;
     }
 
-    const observer = new IntersectionObserver(
-      ([entry]) => setIsSticky(!entry.isIntersecting),
-      { rootMargin: "-4px 0px 0px 0px", threshold: 0 },
-    );
+    const observer = new IntersectionObserver(([entry]) => setIsSticky(!entry.isIntersecting), {
+      rootMargin: "-4px 0px 0px 0px",
+      threshold: 0,
+    });
 
     observer.observe(sentinel);
 
@@ -61,7 +61,7 @@ export function Pagination({
 
   return (
     <>
-      <div className={paginationLabelStyle}>
+      <div className={paginationLabelStyle} role="status" aria-live="polite">
         {totalResults > 0
           ? `${(currentPage - 1) * PageSize}-${Math.min(currentPage * PageSize, totalResults)} of
         ${totalResults} results`
@@ -71,14 +71,18 @@ export function Pagination({
       <div className={stickySentinelStyle} ref={sentinelRef} aria-hidden="true" />
 
       <div className={paginationAndFilterContainerStyle[isSticky ? "sticky" : "default"]}>
-        <div className={paginationGridStyle[totalResults ? "default" : "invisible"]}>
+        <nav
+          className={paginationGridStyle[totalResults ? "default" : "invisible"]}
+          aria-label="Pagination"
+        >
           {currentPage <= 1 ? null : (
             <button
               type="button"
               className={paginationButtonStyle["arrow"]}
+              aria-label="Previous page"
               onClick={() => onPageButtonClick(currentPage - 1)}
             >
-              <MoveLeft fontWeight={400} height={20} />
+              <MoveLeft fontWeight={400} height={20} aria-hidden="true" />
             </button>
           )}
           {pages.map((page) => (
@@ -86,6 +90,8 @@ export function Pagination({
               type="button"
               key={`pagination-page-${page}`}
               className={paginationButtonStyle[page === currentPage ? "active" : "default"]}
+              aria-label={`Page ${page}`}
+              aria-current={page === currentPage ? "page" : undefined}
               onClick={() => onPageButtonClick(page)}
             >
               {page}
@@ -95,12 +101,13 @@ export function Pagination({
             <button
               type="button"
               className={paginationButtonStyle["arrow"]}
+              aria-label="Next page"
               onClick={() => onPageButtonClick(currentPage + 1)}
             >
-              <MoveRight fontWeight={300} height={20} />
+              <MoveRight fontWeight={300} height={20} aria-hidden="true" />
             </button>
           )}
-        </div>
+        </nav>
         <ResultFilter totalResults={totalResults} />
       </div>
     </>

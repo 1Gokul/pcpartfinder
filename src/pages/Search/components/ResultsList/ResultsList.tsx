@@ -18,6 +18,7 @@ import { resultFilterContainerStyle } from "../ResultFilter/ResultFilter.css";
 import { useAtom } from "jotai";
 import { useEffect } from "react";
 import { newBuildItemIdAtom } from "../../../../atoms/build";
+import { visuallyHidden } from "../../../../styles/common.css";
 
 export function ResultsList() {
   const [searchParams] = useSearchParams();
@@ -57,8 +58,11 @@ export function ResultsList() {
   if (!data || isLoading) {
     return (
       <>
-        <div className={resultsTextSkeletonStyle} />
-        <div className={paginationAndFilterContainerStyle["default"]}>
+        <p className={visuallyHidden} role="status">
+          Loading results...
+        </p>
+        <div className={resultsTextSkeletonStyle} aria-hidden="true" />
+        <div className={paginationAndFilterContainerStyle["default"]} aria-hidden="true">
           <div className={paginationGridStyle["default"]}>
             {getToNArray(5).map((num) => (
               <span key={`skeleton-loader-pagination-${num}`} />
@@ -71,7 +75,11 @@ export function ResultsList() {
         </div>
         <>
           {getToNArray(6).map((num) => (
-            <span key={`skeleton-loader-result-${num}`} className={resultsItemSkeletonStyle} />
+            <span
+              key={`skeleton-loader-result-${num}`}
+              className={resultsItemSkeletonStyle}
+              aria-hidden="true"
+            />
           ))}
         </>
       </>
@@ -81,9 +89,14 @@ export function ResultsList() {
   return (
     <>
       <Pagination currentPage={page} totalResults={data?.total ?? 0} />
-      <div className={resultListContainerStyle}>
-        {data?.total > 0 && data.results.map((item) => <ResultItem key={item.id} data={item} />)}
-      </div>
+      <ul className={resultListContainerStyle} aria-label="Search results">
+        {data?.total > 0 &&
+          data.results.map((item) => (
+            <li key={item.id}>
+              <ResultItem data={item} />
+            </li>
+          ))}
+      </ul>
     </>
   );
 }

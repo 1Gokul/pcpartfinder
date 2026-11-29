@@ -16,6 +16,8 @@ import {
 import { useCreateBuild } from "./hooks/useCreateBuild";
 import { createMarkdownTable } from "./utils/markdown";
 import { containsProfanity } from "../../utils/profanity";
+import { visuallyHidden } from "../../styles/common.css";
+import { useSEO } from "../../hooks/useSEO";
 
 /**
  * Build publish button will be disabled if the
@@ -47,7 +49,18 @@ export function Build() {
         ? "Add an item to every category before publishing."
         : undefined;
 
+  const publishDisabled = Boolean(publishDisabledReason) || createBuild.isPending;
+
+  useSEO({
+    title: "Build your PC",
+    description: "Create a custom PC build by selecting components from each category. Publish and share your build with others.",
+  });
+
   const handlePublish = () => {
+    if (publishDisabled) {
+      return;
+    }
+
     createBuild.mutate(
       { name: buildName.trim(), build },
       {
@@ -74,22 +87,29 @@ export function Build() {
 
   return (
     <>
+      <h1 className={visuallyHidden}>Your build</h1>
       <BuildTable />
 
       <div className={buildActionsStyle}>
+        {publishDisabledReason && (
+          <span id="publish-disabled-reason" className={visuallyHidden}>
+            {publishDisabledReason}
+          </span>
+        )}
         <button
           type="button"
           className={publishButtonStyle}
           onClick={handlePublish}
-          disabled={Boolean(publishDisabledReason) || createBuild.isPending}
+          aria-disabled={publishDisabled}
+          aria-describedby={publishDisabledReason ? "publish-disabled-reason" : undefined}
           title={publishDisabledReason}
           aria-busy={createBuild.isPending}
         >
           {createBuild.isPending ? "Publishing..." : "Publish build"}
           {createBuild.isPending ? (
-            <Loader2 className={spinnerStyle} size={20} strokeWidth={1.5} />
+            <Loader2 className={spinnerStyle} size={20} strokeWidth={1.5} aria-hidden="true" />
           ) : (
-            <Send size={20} strokeWidth={1.5} />
+            <Send size={20} strokeWidth={1.5} aria-hidden="true" />
           )}
         </button>
 
@@ -97,12 +117,17 @@ export function Build() {
           type="button"
           className={copyMarkdownButtonStyle}
           onClick={() => void handleCopyAsMarkdown()}
-          aria-live="polite"
         >
           {copied ? "Copied!" : "Copy as markdown"}
-          {copied ? <ClipboardCheck size={20} strokeWidth={1.5} /> : <ClipboardCopy size={20} strokeWidth={1.5} />}
-          
+          {copied ? (
+            <ClipboardCheck size={20} strokeWidth={1.5} aria-hidden="true" />
+          ) : (
+            <ClipboardCopy size={20} strokeWidth={1.5} aria-hidden="true" />
+          )}
         </button>
+        <span role="status" className={visuallyHidden}>
+          {copied ? "Copied to clipboard" : ""}
+        </span>
       </div>
     </>
   );

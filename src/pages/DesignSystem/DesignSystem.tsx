@@ -1,6 +1,8 @@
 import type { ReactNode } from "react";
 import { browseHeadingStyle } from "../Browse/Browse.css";
+import { visuallyHidden } from "../../styles/common.css";
 import * as styles from "./DesignSystem.css";
+import { useSEO } from "../../hooks/useSEO";
 
 type SectionProps = {
   title: string;
@@ -52,6 +54,10 @@ const linkStates = [
 ] as const;
 
 export function DesignSystem() {
+  useSEO({
+    title: "Design system",
+    description: "PC Part Finder design system documentation including typography, colors, buttons, links, and form inputs.",
+  });
   return (
     <div className={styles.pageStyle}>
       <header className={styles.headerStyle}>
@@ -118,8 +124,14 @@ export function DesignSystem() {
         <div className={styles.stackStyle}>
           <p className={styles.introStyle}>
             I chose{" "}
-            <a href="https://commitmono.com/" target="_blank" rel='noreferrer' className={styles.linkStyle}>
+            <a
+              href="https://commitmono.com/"
+              target="_blank"
+              rel="noreferrer"
+              className={styles.linkStyle}
+            >
               Commit Mono
+              <span className={visuallyHidden}> (opens in a new tab)</span>
             </a>{" "}
             for prices, specs and identifiers. The glyphs look great when bold especially.
           </p>

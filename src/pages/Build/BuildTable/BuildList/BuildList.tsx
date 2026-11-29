@@ -10,9 +10,10 @@ import {
   deleteButtonContainerStyle,
   deleteButtonStyle,
   buildIconStyle,
+  buildListStyle,
 } from "./BuildList.css";
 import { useAtom } from "jotai";
-import { useState } from "react";
+import { Fragment, useState } from "react";
 import { buildAtom } from "../../../../atoms/build";
 import type { SearchResultItem } from "../../../Search/types/searchResult";
 import { Categories, CategoryCopies, categoryLimits } from "../../../../constants/categories";
@@ -38,7 +39,7 @@ export function BuildList() {
   };
 
   return (
-    <>
+    <ul className={buildListStyle}>
       {Categories.map((category) => {
         const itemsInCategory = build[category];
 
@@ -46,7 +47,7 @@ export function BuildList() {
           categoryLimits[category] - itemsInCategory.length;
 
         return (
-          <>
+          <Fragment key={category}>
             {/* List of items in this category */}
             {itemsInCategory.length ? (
               itemsInCategory.map((item, index) => {
@@ -56,18 +57,20 @@ export function BuildList() {
 
                 const price = item.price <= 0 ? "N/A" : `₹${item.price.toLocaleString("en-IN")}`;
                 return (
-                  <>
-                    <div className={buildItemRowStyle["itemExists"]}>
+                  <Fragment key={`${category}-${item.id}-${index}`}>
+                    <li className={buildItemRowStyle["itemExists"]}>
                       <div>
                         <div className={buildItemNameStyle}>{item.name}</div>
 
                         <div className={buildItemDetailsStyle}>
                           <span className="category-label">{item.category}</span>
 
-                          <Dot className={hideOnMobileStyle} />
+                          <Dot className={hideOnMobileStyle} aria-hidden="true" />
 
                           <span>{item.store}</span>
-                          <div className={dotsStyle}>{dots}</div>
+                          <div className={dotsStyle} aria-hidden="true">
+                            {dots}
+                          </div>
 
                           <div className={buildSmallPriceStyle}>{price}</div>
 
@@ -76,9 +79,10 @@ export function BuildList() {
                               <button
                                 type="button"
                                 className={deleteButtonStyle["confirm"]}
+                                aria-label={`Confirm removing ${item.name} from build`}
                                 onClick={() => handleDeleteClick(category, index)}
                               >
-                                <CheckIcon className={buildIconStyle} />
+                                <CheckIcon className={buildIconStyle} aria-hidden="true" />
                               </button>
                             )}
                             <button
@@ -86,51 +90,63 @@ export function BuildList() {
                               className={
                                 deleteButtonStyle[isItemGoingToBeRemoved ? "cancel" : "delete"]
                               }
+                              aria-label={
+                                isItemGoingToBeRemoved
+                                  ? "Cancel removal"
+                                  : `Remove ${item.name} from build`
+                              }
                               onClick={() =>
                                 isItemGoingToBeRemoved
                                   ? setBuildItemToBeRemoved(null)
                                   : handleDeleteClick(category, index)
                               }
                             >
-                              <XIcon className={buildIconStyle} />
+                              <XIcon className={buildIconStyle} aria-hidden="true" />
                             </button>
                           </div>
                         </div>
                       </div>
 
                       <div className={buildLargePriceStyle}>{price}</div>
-                    </div>
+                    </li>
 
                     {numberOfAdditionalItemsThatCanBeAdded ? (
-                      <Link
-                        className={buildItemRowStyle["empty"]}
-                        to={`/browse?category=${category.toLowerCase()}`}
-                      >
-                        <BetweenHorizontalStart className={buildIconStyle} />
-                        <span>
-                          You can also add additional{" "}
-                          <span className="category-label"> {CategoryCopies[category].title}.</span>
-                        </span>
-                      </Link>
+                      <li>
+                        <Link
+                          className={buildItemRowStyle["empty"]}
+                          to={`/browse?category=${category.toLowerCase()}`}
+                        >
+                          <BetweenHorizontalStart className={buildIconStyle} aria-hidden="true" />
+                          <span>
+                            You can also add additional{" "}
+                            <span className="category-label">
+                              {" "}
+                              {CategoryCopies[category].title}.
+                            </span>
+                          </span>
+                        </Link>
+                      </li>
                     ) : null}
-                  </>
+                  </Fragment>
                 );
               })
             ) : (
-              <Link
-                className={buildItemRowStyle["empty"]}
-                to={`/browse?category=${category.toLowerCase()}`}
-              >
-                <SquareMousePointer className={buildIconStyle} />
-                <span>
-                  Click here to browse{" "}
-                  <span className="category-label">{CategoryCopies[category].title}.</span>
-                </span>
-              </Link>
+              <li>
+                <Link
+                  className={buildItemRowStyle["empty"]}
+                  to={`/browse?category=${category.toLowerCase()}`}
+                >
+                  <SquareMousePointer className={buildIconStyle} aria-hidden="true" />
+                  <span>
+                    Click here to browse{" "}
+                    <span className="category-label">{CategoryCopies[category].title}.</span>
+                  </span>
+                </Link>
+              </li>
             )}
-          </>
+          </Fragment>
         );
       })}
-    </>
+    </ul>
   );
 }

@@ -9,6 +9,7 @@ import {
   mobileMenuButtonStyle,
   mobileNavContainerStyle,
   mobileNavLinkStyle,
+  mobileThemeToggleStyle,
   themeToggleStyle,
 } from "./Header.css";
 import logo from "../../assets/logo.svg";
@@ -27,9 +28,7 @@ export function Header() {
    * if the user has not searched for anything yet
    */
   const isCompact = location === "/search" && !searchParams.get("query");
-  const visibleNavLinks = isCompact
-    ? navLinks.filter(({ title }) => title !== "Search")
-    : navLinks;
+  const visibleNavLinks = isCompact ? navLinks.filter(({ title }) => title !== "Search") : navLinks;
 
   const toggleMobileNav = () => {
     setIsMobileNavOpen((prev) => !prev);
@@ -41,26 +40,39 @@ export function Header() {
     setThemeState(nextTheme);
   };
 
+  const isCurrentRoute = (route: string) =>
+    route === "/build" ? location.startsWith("/build") : location === route;
+
   return (
     <header className={headerWrapperStyle}>
       <div className={headerContainerStyle[isCompact ? "compact" : "default"]}>
-        {!isCompact && <img src={logo} className={headerLogoStyle} />}
+        {!isCompact && <img src={logo} alt="PC Part Finder" className={headerLogoStyle} />}
 
-        <div className={desktopNavStyle}>
+        <nav className={desktopNavStyle} aria-label="Main">
           {visibleNavLinks.map(({ title, route }) => (
-            <Link key={`navlink-${title}`} href={route} className={desktopNavLinkStyle}>
+            <Link
+              key={`navlink-${title}`}
+              href={route}
+              className={desktopNavLinkStyle}
+              aria-current={isCurrentRoute(route) ? "page" : undefined}
+            >
               {title}
             </Link>
           ))}
-        </div>
+        </nav>
 
         <button
           className={mobileMenuButtonStyle}
           onClick={toggleMobileNav}
-          aria-label="Toggle mobile menu"
+          aria-label={isMobileNavOpen ? "Close menu" : "Open menu"}
           aria-expanded={isMobileNavOpen}
+          aria-controls="mobile-nav"
         >
-          {isMobileNavOpen ? <XIcon width="2rem" /> : <MenuIcon width="2rem" />}
+          {isMobileNavOpen ? (
+            <XIcon width="2rem" aria-hidden="true" />
+          ) : (
+            <MenuIcon width="2rem" aria-hidden="true" />
+          )}
         </button>
 
         <button
@@ -68,21 +80,47 @@ export function Header() {
           onClick={toggleColourTheme}
           aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} mode`}
         >
-          {theme === "dark" ? <MoonStar width="1.5rem" /> : <Sun width="1.5rem" />}
+          {theme === "dark" ? (
+            <MoonStar width="1.5rem" aria-hidden="true" />
+          ) : (
+            <Sun width="1.5rem" aria-hidden="true" />
+          )}
         </button>
       </div>
 
-      <nav className={mobileNavContainerStyle[isMobileNavOpen ? "open" : "default"]}>
+      <nav
+        id="mobile-nav"
+        aria-label="Mobile"
+        inert={!isMobileNavOpen}
+        className={mobileNavContainerStyle[isMobileNavOpen ? "open" : "default"]}
+      >
         {visibleNavLinks.map(({ title, route }) => (
           <Link
             key={`mobile-navlink-${title}`}
             href={route}
             className={mobileNavLinkStyle}
+            aria-current={isCurrentRoute(route) ? "page" : undefined}
             onClick={() => setIsMobileNavOpen(false)}
           >
             {title}
           </Link>
         ))}
+        <button
+          type="button"
+          className={mobileThemeToggleStyle}
+          onClick={() => {
+            toggleColourTheme();
+            setIsMobileNavOpen(false);
+          }}
+          aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} mode`}
+        >
+          {theme === "dark" ? (
+            <MoonStar width="1.5rem" aria-hidden="true" />
+          ) : (
+            <Sun width="1.5rem" aria-hidden="true" />
+          )}
+          {theme === "dark" ? "Light mode" : "Dark mode"}
+        </button>
       </nav>
     </header>
   );

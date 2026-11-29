@@ -2,7 +2,6 @@ export type Theme = "light" | "dark";
 
 const STORAGE_KEY = "pcpartfinder.theme";
 
-
 export function getStoredTheme(): Theme | null {
   try {
     const stored = window.localStorage.getItem(STORAGE_KEY);
@@ -33,8 +32,7 @@ export function setTheme(theme: Theme) {
 
   try {
     window.localStorage.setItem(STORAGE_KEY, theme);
-  } catch {
-  }
+  } catch {}
 }
 
 export function toggleTheme(): Theme {

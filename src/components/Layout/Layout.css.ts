@@ -1,5 +1,20 @@
 import { style } from "@vanilla-extract/css";
-import { breakpoints } from "../../styles/theme.css";
+import { breakpoints, vars } from "../../styles/theme.css";
+
+export const skipLinkStyle = style({
+  position: "fixed",
+  top: "1rem",
+  left: "-9999px",
+  zIndex: 1000,
+  padding: "0.75rem 1rem",
+  border: `3px solid ${vars.colour.primary}`,
+  backgroundColor: vars.colour.bg,
+  color: vars.colour.primary,
+  fontWeight: 700,
+  ":focus": {
+    left: "1rem",
+  },
+});
 
 export const layoutContainerStyle = style({
   display: "flex",

@@ -16,12 +16,14 @@ import {
   buildViewEmptyStyle,
   buildViewItemMetaStyle,
   buildViewItemNameStyle,
+  buildViewItemListStyle,
   buildViewItemStyle,
   buildViewPriceStyle,
   buildViewStatusStyle,
 } from "./BuildView.css";
 import { useGetBuild } from "./hooks/useGetBuild";
 import type { PublishedBuild } from "./types/build";
+import { useSEO } from "../../hooks/useSEO";
 
 const stars = " * ".repeat(100);
 
@@ -36,20 +38,34 @@ export function BuildView() {
   const publishedBuild = buildFromState ?? data;
 
   if (isLoading) {
-    return <p className={buildViewStatusStyle}>Loading build...</p>;
+    return (
+      <p className={buildViewStatusStyle} role="status">
+        Loading build...
+      </p>
+    );
   }
 
   if (isError || !publishedBuild) {
-    return <p className={buildViewStatusStyle}>Could not find that build.</p>;
+    return (
+      <p className={buildViewStatusStyle} role="alert">
+        Could not find that build.
+      </p>
+    );
   }
 
-  const { build } = publishedBuild;
+  const { build, name } = publishedBuild;
 
   const total = Categories.reduce(
     (buildTotal, category) =>
       buildTotal + build[category].reduce((categoryTotal, item) => categoryTotal + item.price, 0),
     0,
   );
+
+  useSEO({
+    title: `${name} build`,
+    description: `View ${name} - a custom PC build with ${Categories.filter((cat) => build[cat].length > 0).length} components. Total: ₹${total.toLocaleString("en-IN")}.`,
+    ogType: "article",
+  });
 
   return (
     <section className={buildTableContainerStyle}>
@@ -64,17 +80,19 @@ export function BuildView() {
               <h2 className={buildViewCategoryHeadingStyle}>{CategoryCopies[category].title}</h2>
 
               {items.length ? (
-                items.map((item) => (
-                  <div key={item.id} className={buildViewItemStyle}>
-                    <span className={buildViewItemNameStyle}>{item.name}</span>
+                <ul className={buildViewItemListStyle}>
+                  {items.map((item) => (
+                    <li key={item.id} className={buildViewItemStyle}>
+                      <span className={buildViewItemNameStyle}>{item.name}</span>
 
-                    <span className={buildViewItemMetaStyle}>{item.store}</span>
+                      <span className={buildViewItemMetaStyle}>{item.store}</span>
 
-                    <span className={buildViewPriceStyle}>
-                      {item.price <= 0 ? "N/A" : `₹${item.price.toLocaleString("en-IN")}`}
-                    </span>
-                  </div>
-                ))
+                      <span className={buildViewPriceStyle}>
+                        {item.price <= 0 ? "N/A" : `₹${item.price.toLocaleString("en-IN")}`}
+                      </span>
+                    </li>
+                  ))}
+                </ul>
               ) : (
                 <p className={buildViewEmptyStyle}>No item in this category.</p>
               )}
@@ -82,13 +100,15 @@ export function BuildView() {
           );
         })}
 
-        <div className={starSeparator}>{stars}</div>
+        <div className={starSeparator} aria-hidden="true">
+          {stars}
+        </div>
 
-        <section className={totalCostStyle}>
+        <p className={totalCostStyle}>
           <span className="total-title">Total:</span>
 
           <span className={buildLargePriceStyle}>{"₹" + total.toLocaleString("en-IN")}</span>
-        </section>
+        </p>
 
         <Link to="/build" className={buildViewBackLinkStyle}>
           Back to your build

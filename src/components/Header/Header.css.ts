@@ -122,12 +122,38 @@ export const themeToggleStyle = style({
       width: "5rem",
       borderLeftWidth: "3px",
     },
+    "screen and (max-width: 767px)": {
+      display: "none",
+    },
+  },
+});
+
+export const mobileThemeToggleStyle = style({
+  display: "flex",
+  alignItems: "center",
+  justifyContent: "center",
+  gap: "0.5rem",
+  width: "100%",
+  padding: "1rem",
+  color: vars.colour.primary,
+  fontSize: "large",
+  fontWeight: 500,
+  textAlign: "center",
+  backgroundColor: "transparent",
+  borderTop: `2px solid ${vars.colour.primary}`,
+  ":hover": {
+    backgroundColor: vars.colour.accentHover,
+  },
+  ":active": {
+    backgroundColor: vars.colour.accentHover,
   },
 });
 
 export const headerLogoStyle = style({
   margin: "0 1.5rem",
   width: "100%",
+  // Let the logo shrink so the nav and theme button stay inside the header border.
+  minWidth: 0,
   maxWidth: "12.5rem",
   "@media": {
     [breakpoints.tablet]: {
