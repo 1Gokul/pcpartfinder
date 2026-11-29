@@ -4,7 +4,7 @@ import type { SearchParams } from "../../types/searchResult";
 import { ResultItem } from "./ResultItem/ResultItem";
 import {
   resultFilterSkeletonStyle,
-  resultListContainerStyles,
+  resultListContainerStyle,
   resultsItemSkeletonStyle,
   resultsTextSkeletonStyle,
 } from "./ResultsList.css";
@@ -81,7 +81,7 @@ export function ResultsList() {
   return (
     <>
       <Pagination currentPage={page} totalResults={data?.total ?? 0} />
-      <div className={resultListContainerStyles}>
+      <div className={resultListContainerStyle}>
         {data?.total > 0 && data.results.map((item) => <ResultItem key={item.id} data={item} />)}
       </div>
     </>

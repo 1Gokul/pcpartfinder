@@ -1,9 +1,10 @@
 import { style } from "@vanilla-extract/css";
 import { skeletonStyle } from "../../../../styles/skeleton.css";
-import { breakpoints } from "../../../../styles/theme.css";
+import { breakpoints, vars } from "../../../../styles/theme.css";
 
-export const resultListContainerStyles = style({
+export const resultListContainerStyle = style({
   marginBottom: "2rem",
+  boxShadow: `0.5rem 0.5rem 0 ${vars.colour.shadow}`,
 });
 
 export const resultsTextSkeletonStyle = style([

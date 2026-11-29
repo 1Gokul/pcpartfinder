@@ -115,7 +115,7 @@ export const deleteButtonStyle = styleVariants({
     deleteButtonStyleBase,
     {
       backgroundColor: vars.colour.red,
-      color: vars.colour.textOnRedBg,
+      color: "#FFF",
       ":hover": {
         backgroundColor: vars.colour.redHover,
       },

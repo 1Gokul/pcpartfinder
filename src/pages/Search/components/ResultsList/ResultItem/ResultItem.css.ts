@@ -6,7 +6,6 @@ const ResultItemContainerStyleBase = style({
   gridTemplateColumns: "1fr",
   alignItems: "center",
   justifyContent: "center",
-  boxShadow: `0.5rem 0.5rem 0 ${vars.colour.shadow}`,
   borderWidth: "0 3px",
   borderStyle: "solid",
   borderColor: vars.colour.primary,
@@ -21,8 +20,7 @@ const ResultItemContainerStyleBase = style({
     "&:nth-child(even)": {
       backgroundColor: vars.colour.accent,
     },
-    "&:nth-child(odd)": {
-    },
+    "&:nth-child(odd)": {},
   },
   "@media": {
     [breakpoints.desktop]: {
@@ -47,7 +45,7 @@ export const ResultItemContainerStyle = styleVariants({
   itemBeingReplaced: [
     ResultItemContainerStyleBase,
     {
-      color: vars.colour.textOnRedBg,
+      color: "#FFF",
       selectors: {
         "&:nth-child(even)": {
           backgroundColor: vars.colour.red,
@@ -74,18 +72,18 @@ export const ResultItemContainerStyle = styleVariants({
 });
 
 export const ResultItemLinkStyle = style({
-  textDecoration: "none",
   padding: "1rem 1rem 0.5rem",
   color: vars.colour.primary,
+  textUnderlineOffset: "0.5rem",
   selectors: {
     [`${ResultItemContainerStyle["itemBeingReplaced"]} &`]: {
-      color: vars.colour.textOnRedBg,
+      color: "#FFF",
     },
   },
   ":hover": {
     textDecoration: "underline",
-    color: vars.colour.accentHover,
-    textUnderlineOffset: "0.25rem",
+    color: vars.colour.accentTextHover,
+    textUnderlineOffset: "0.75rem",
   },
   "@media": {
     [breakpoints.desktop]: {

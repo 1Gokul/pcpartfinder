@@ -1,0 +1,230 @@
+import type { ReactNode } from "react";
+import { browseHeadingStyle } from "../Browse/Browse.css";
+import * as styles from "./DesignSystem.css";
+
+type SectionProps = {
+  title: string;
+  children: ReactNode;
+};
+
+function Section({ title, children }: SectionProps) {
+  return (
+    <section className={styles.sectionStyle}>
+      <h2 className={styles.sectionTitleStyle}>{title}</h2>
+      {children}
+    </section>
+  );
+}
+
+const textColours = [
+  { token: "primary", use: "Default text", className: styles.textPrimaryStyle },
+  { token: "secondary", use: "Supporting copy", className: styles.textSecondaryStyle },
+  { token: "muted", use: "Hints and metadata", className: styles.textMutedStyle },
+  { token: "accentTextHover", use: "Links and emphasis", className: styles.textAccentStyle },
+  { token: "red", use: "Errors or outgoing item", className: styles.textErrorStyle },
+];
+
+const swatches = [
+  "bg",
+  "inputBg",
+  "primary",
+  "secondary",
+  "muted",
+  "accent",
+  "accentHover",
+  "red",
+  "gold",
+] as const;
+
+const buttonStates = [
+  { label: "Default", state: undefined, disabled: false },
+  { label: "Hover", state: "hover", disabled: false },
+  { label: "Active", state: "active", disabled: false },
+  { label: "Focus", state: "focus", disabled: false },
+  { label: "Disabled", state: undefined, disabled: true },
+] as const;
+
+const linkStates = [
+  { label: "Default", state: undefined },
+  { label: "Hover", state: "hover" },
+  { label: "Active", state: "active" },
+  { label: "Focus", state: "focus" },
+] as const;
+
+export function DesignSystem() {
+  return (
+    <div className={styles.pageStyle}>
+      <header className={styles.headerStyle}>
+        <h1 className={browseHeadingStyle}>Design system.</h1>
+        <p className={styles.introStyle}>
+          I chose green for the theme of this site to resemble the green of a motherboard. A lot of
+          the site has empty boxes with no backgrounds and thick borders to resemble the circuit
+          traces around the motherboard.
+        </p>
+        <p className={styles.introStyle}>
+          I tried to go with a neo-brutalist look with the site with thick borders and hard shadows.
+          I eventually gave up with using the same shadows in white for dark mode as it looked too
+          harsh on the eyes. So dark mode just has borders and no shadows.
+        </p>
+        <p className={styles.introStyle}>
+          Animations don't have any easing and just snap to their colour or position. I liked how it
+          felt.
+        </p>
+      </header>
+
+      <Section title="Typography">
+        <div className={styles.stackStyle}>
+          <p className={styles.introStyle}>
+            The main font used for headings and body is Mona Sans. I liked how round and thin the
+            letters were.
+          </p>
+          <div className={styles.typeRowStyle}>
+            <span className={styles.displayStyle}>Display heading</span>
+            <span className={styles.typeMetaStyle}>display / 3rem / 800</span>
+          </div>
+          <div className={styles.typeRowStyle}>
+            <span className={styles.headingStyle}>Heading</span>
+            <span className={styles.typeMetaStyle}>2xl / 1.5rem / 800</span>
+          </div>
+          <div className={styles.typeRowStyle}>
+            <span className={styles.subheadingStyle}>Subheading</span>
+            <span className={styles.typeMetaStyle}>xl / 1.25rem / 700</span>
+          </div>
+          <div className={styles.typeRowStyle}>
+            <span className={styles.bodyStyle}>Body text.</span>
+            <span className={styles.typeMetaStyle}>base / 1rem / 500</span>
+          </div>
+          <div className={styles.typeRowStyle}>
+            <span className={styles.smallStyle}>Small text for metadata</span>
+            <span className={styles.typeMetaStyle}>sm / 0.875rem / 500</span>
+          </div>
+        </div>
+      </Section>
+
+      <Section title="Text colours">
+        <div className={styles.stackStyle}>
+          {textColours.map((colour) => (
+            <div key={colour.token} className={styles.textColourRowStyle}>
+              <span className={`${styles.textColourSampleStyle} ${colour.className}`}>
+                {colour.use}
+              </span>
+              <span className={styles.textColourNameStyle}>{colour.token}</span>
+            </div>
+          ))}
+        </div>
+      </Section>
+
+      <Section title="Monospace">
+        <div className={styles.stackStyle}>
+          <p className={styles.introStyle}>
+            I chose{" "}
+            <a href="https://commitmono.com/" target="_blank" rel='noreferrer' className={styles.linkStyle}>
+              Commit Mono
+            </a>{" "}
+            for prices, specs and identifiers. The glyphs look great when bold especially.
+          </p>
+          <div className={styles.stackStyle}>
+            <div className={styles.monospaceRowStyle}>
+              <span className={styles.inlineCodeStyle}>₹37,499</span>
+              <span className={styles.textColourNameStyle}>Price</span>
+            </div>
+            <div className={styles.monospaceRowStyle}>
+              <span className={styles.inlineCodeStyle}>MOBO</span>
+              <span className={styles.textColourNameStyle}>Category</span>
+            </div>
+          </div>
+        </div>
+      </Section>
+
+      <Section title="Colour">
+        <div className={styles.swatchGridStyle}>
+          {swatches.map((token) => (
+            <div key={token} className={styles.swatchStyle}>
+              <span className={`${styles.swatchBlockStyle} ${styles.swatchColourStyle[token]}`} />
+              <span className={styles.swatchLabelStyle}>{token}</span>
+            </div>
+          ))}
+        </div>
+      </Section>
+
+      <Section title="Buttons">
+        <p className={styles.bodyStyle}>
+          Buttons have shadows only in light mode. On hover they move up using translate().
+        </p>
+        <div className={styles.rowStyle}>
+          {buttonStates.map((item) => (
+            <div key={item.label} className={styles.demoItemStyle}>
+              <button
+                type="button"
+                className={styles.buttonStyle}
+                data-state={item.state}
+                disabled={item.disabled}
+              >
+                Button
+              </button>
+              <span className={styles.demoLabelStyle}>{item.label}</span>
+            </div>
+          ))}
+        </div>
+      </Section>
+
+      <Section title="Links">
+        <div className={styles.rowStyle}>
+          {linkStates.map((item) => (
+            <div key={item.label} className={styles.demoItemStyle}>
+              <a
+                href="#"
+                className={styles.linkStyle}
+                data-state={item.state}
+                onClick={(event) => event.preventDefault()}
+              >
+                Link
+              </a>
+              <span className={styles.demoLabelStyle}>{item.label}</span>
+            </div>
+          ))}
+        </div>
+      </Section>
+
+      <Section title="Form input">
+        <div className={styles.fieldStyle}>
+          <label className={styles.labelStyle} htmlFor="design-system-input">
+            Search
+          </label>
+          <input
+            id="design-system-input"
+            className={styles.inputStyle}
+            placeholder="RTX 4070 Super"
+          />
+        </div>
+        <div className={styles.fieldStyle}>
+          <label className={styles.labelStyle} htmlFor="design-system-input-error">
+            Search
+          </label>
+          <input
+            id="design-system-input-error"
+            className={styles.inputStyle}
+            defaultValue="RTX 5090 Ti"
+            aria-invalid="true"
+            aria-describedby="design-system-input-error-message"
+          />
+          <span id="design-system-input-error-message" className={styles.errorTextStyle}>
+            No parts found for that search.
+          </span>
+        </div>
+        <div className={styles.fieldStyle}>
+          <label className={styles.labelStyle} htmlFor="design-system-input-disabled">
+            Disabled
+          </label>
+          <input
+            id="design-system-input-disabled"
+            className={styles.inputStyle}
+            value="Unavailable"
+            readOnly
+            disabled
+          />
+        </div>
+      </Section>
+    </div>
+  );
+}

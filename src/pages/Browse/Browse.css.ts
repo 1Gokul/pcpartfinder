@@ -4,6 +4,7 @@ import { breakpoints, vars } from "../../styles/theme.css";
 export const browseHeadingStyle = style({
   fontSize: "2.25rem",
   lineHeight: "2.25rem",
+  letterSpacing: -0.75,
   fontWeight: 800,
   color: vars.colour.primary,
   "@media": {

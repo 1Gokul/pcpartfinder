@@ -11,12 +11,12 @@ importers:
       '@base-ui/react':
         specifier: ^1.6.0
         version: 1.6.0(@types/react@19.2.14)(react-dom@19.2.4(react@19.2.4))(react@19.2.4)
-      '@fontsource-variable/martian-mono':
-        specifier: ^5.3.0
-        version: 5.3.0
       '@fontsource-variable/mona-sans':
         specifier: ^5.2.8
         version: 5.2.8
+      '@fontsource/commit-mono':
+        specifier: ^5.3.0
+        version: 5.3.0
       '@fontsource/libre-barcode-128':
         specifier: ^5.3.0
         version: 5.3.0
@@ -382,11 +382,11 @@ packages:
   '@floating-ui/utils@0.2.11':
     resolution: {integrity: sha512-RiB/yIh78pcIxl6lLMG0CgBXAZ2Y0eVHqMPYugu+9U0AeT6YBeiJpf7lbdJNIugFP5SIjwNRgo4DhR1Qxi26Gg==}
 
-  '@fontsource-variable/martian-mono@5.3.0':
-    resolution: {integrity: sha512-0wVODx9ILwNnaYC4XCuSaFRYtj1Prd89MRVaSuv2ng6zLiQkS4SepaWEPefs7vqCZS8sbEOA8jb/4F5KNMnGdg==}
-
   '@fontsource-variable/mona-sans@5.2.8':
     resolution: {integrity: sha512-8OWdTcP8KvRxkU1Skkk+tX3D5XHN9buejxSDwrT7teRfGnpKBYxQUApV/+zS8TzeHiSU8H5Tc0HfBr57ahgcvA==}
+
+  '@fontsource/commit-mono@5.3.0':
+    resolution: {integrity: sha512-Bs+zlEWHDgk/cCVWEMJJaA7LbBU3Ixi5Zums+SSwMKdm2N7RJ4P7jCJTwsMHRt5WFiXYB0tu0q9HMfkn0YsLsQ==}
 
   '@fontsource/libre-barcode-128@5.3.0':
     resolution: {integrity: sha512-I7IYz3mrSHrvvHPAlgNB39nodowpL9OQPVSx8A4+ISRLWY5srdRDe6Y6dxGZDO+9+sDYzm0onWh+nOOn8e6m/w==}
@@ -1463,9 +1463,9 @@ snapshots:
 
   '@floating-ui/utils@0.2.11': {}
 
-  '@fontsource-variable/martian-mono@5.3.0': {}
-
   '@fontsource-variable/mona-sans@5.2.8': {}
+
+  '@fontsource/commit-mono@5.3.0': {}
 
   '@fontsource/libre-barcode-128@5.3.0': {}
 

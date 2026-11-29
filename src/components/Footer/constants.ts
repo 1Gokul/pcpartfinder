@@ -2,5 +2,5 @@
 export const footerLinks = [
   { title: "gokul viswanath", href: "#" },
   { title: "Github repo", href: "#" },
-  { title: "design system", href: "#" },
+  { title: "design system", href: "/design" },
 ];

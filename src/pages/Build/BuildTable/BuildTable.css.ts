@@ -34,6 +34,7 @@ const buildNameInputBaseStyle = style([
     textAlign: "center",
     fontFamily: fonts.mono,
     backgroundColor: vars.colour.paper,
+    letterSpacing: -1,
     "@media": {
       [breakpoints.tablet]: {
         maxWidth: "32rem",
