@@ -130,18 +130,47 @@ export const inlineCodeStyle = style({
 
 export const swatchGridStyle = style({
   display: "grid",
-  gridTemplateColumns: "repeat(auto-fit, minmax(9rem, 1fr))",
-  gap: "0.75rem",
+  gridTemplateColumns: "repeat(auto-fit, minmax(14rem, 1fr))",
+  gap: "1rem",
 });
 
 export const swatchStyle = style({
   display: "grid",
-  gap: "0.35rem",
+  gap: "0.5rem",
 });
 
 export const swatchBlockStyle = style({
-  height: "3.5rem",
+  display: "grid",
+  alignContent: "end",
+  minHeight: "8rem",
+  padding: "0.75rem",
   border: `1px solid ${vars.colour.primary}`,
+});
+
+export const swatchValuesStyle = style({
+  display: "grid",
+  gap: "0.15rem",
+  fontFamily: fonts.mono,
+  fontSize: vars.text.xs,
+  fontWeight: 600,
+  lineHeight: 1.4,
+});
+
+export const swatchValuesLightStyle = style({
+  selectors: {
+    "[data-theme='dark'] &": {
+      display: "none",
+    },
+  },
+});
+
+export const swatchValuesDarkStyle = style({
+  display: "none",
+  selectors: {
+    "[data-theme='dark'] &": {
+      display: "grid",
+    },
+  },
 });
 
 export const swatchColourStyle = styleVariants({

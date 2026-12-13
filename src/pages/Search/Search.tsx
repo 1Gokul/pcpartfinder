@@ -10,7 +10,7 @@ import {
 import { useState, type SyntheticEvent } from "react";
 import { ArrowRight } from "lucide-react";
 import { ResultsList } from "./components/ResultsList/ResultsList";
-import logo from "../../assets/logo.svg";
+import logo from "../../assets/logo.svg?inline";
 import { visuallyHidden } from "../../styles/common.css";
 import { useSEO } from "../../hooks/useSEO";
 
@@ -47,7 +47,16 @@ export function Search() {
 
   return (
     <>
-      {!hasQuery && <img src={logo} alt="PC Part Finder" className={logoStyle} />}
+      {!hasQuery && (
+        <img
+          src={logo}
+          alt="PC Part Finder"
+          width={1015}
+          height={157}
+          fetchPriority="high"
+          className={logoStyle}
+        />
+      )}
       <h1 className={hasQuery ? visuallyHidden : formHeading}>
         {hasQuery
           ? `Search results for ${searchParams.get("query") ?? ""}`

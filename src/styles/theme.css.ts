@@ -65,7 +65,7 @@ export const vars = createThemeContract({
 
 type ColourTokens = Record<keyof typeof vars.colour, string>;
 
-const lightColour = {
+export const lightColour = {
   primary: "#031108",
   secondary: "#126932",
   bg: "#CBF6DA",
@@ -84,7 +84,7 @@ const lightColour = {
   shadow: "#000",
 } satisfies ColourTokens;
 
-const darkColour = {
+export const darkColour = {
   primary: "#EEFCF3",
   secondary: "#CBF6DA",
   bg: "#031109",

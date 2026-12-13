@@ -5,6 +5,7 @@ import { ResultItem } from "./ResultItem/ResultItem";
 import {
   resultFilterSkeletonStyle,
   resultListContainerStyle,
+  resultItemLiStyle,
   resultsItemSkeletonStyle,
   resultsTextSkeletonStyle,
 } from "./ResultsList.css";
@@ -92,7 +93,7 @@ export function ResultsList() {
       <ul className={resultListContainerStyle} aria-label="Search results">
         {data?.total > 0 &&
           data.results.map((item) => (
-            <li key={item.id}>
+            <li key={item.id} className={resultItemLiStyle}>
               <ResultItem data={item} />
             </li>
           ))}

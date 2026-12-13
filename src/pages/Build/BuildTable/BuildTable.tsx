@@ -12,14 +12,15 @@ import {
 import { ArrowUpRight } from "lucide-react";
 import { BuildList } from "./BuildList/BuildList";
 import { visuallyHidden } from "../../../styles/common.css";
-import { containsProfanity } from "../../../utils/profanity";
+import { useProfanityChecker } from "../../../hooks/useProfanityChecker";
 
 const stars = " * ".repeat(100);
 
 export function BuildTable() {
   const [build] = useAtom(buildAtom);
   const [buildName, setBuildName] = useAtom(buildNameAtom);
-  const buildNameContainsProfanity = containsProfanity(buildName);
+  const profanityChecker = useProfanityChecker();
+  const buildNameContainsProfanity = profanityChecker ? profanityChecker(buildName) : false;
 
   return (
     <div className={buildTableContainerStyle}>

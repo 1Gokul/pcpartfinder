@@ -1,6 +1,8 @@
 import type { ReactNode } from "react";
 import { browseHeadingStyle } from "../Browse/Browse.css";
 import { visuallyHidden } from "../../styles/common.css";
+import { darkColour, lightColour } from "../../styles/theme.css";
+import { contrastingText, hexToOklch } from "../../utils/colour";
 import * as styles from "./DesignSystem.css";
 import { useSEO } from "../../hooks/useSEO";
 
@@ -38,6 +40,23 @@ const swatches = [
   "gold",
 ] as const;
 
+type SwatchToken = (typeof swatches)[number];
+
+function formatSwatch(hex: string, fallbackText: string) {
+  return {
+    hex: hex ? hex.toUpperCase() : "transparent",
+    oklch: hexToOklch(hex) ?? "transparent",
+    text: contrastingText(hex, fallbackText),
+  };
+}
+
+function getSwatchValues(token: SwatchToken) {
+  return {
+    light: formatSwatch(lightColour[token], lightColour.primary),
+    dark: formatSwatch(darkColour[token], darkColour.primary),
+  };
+}
+
 const buttonStates = [
   { label: "Default", state: undefined, disabled: false },
   { label: "Hover", state: "hover", disabled: false },
@@ -56,7 +75,8 @@ const linkStates = [
 export function DesignSystem() {
   useSEO({
     title: "Design system",
-    description: "PC Part Finder design system documentation including typography, colors, buttons, links, and form inputs.",
+    description:
+      "PC Part Finder design system documentation including typography, colors, buttons, links, and form inputs.",
   });
   return (
     <div className={styles.pageStyle}>
@@ -150,12 +170,31 @@ export function DesignSystem() {
 
       <Section title="Colour">
         <div className={styles.swatchGridStyle}>
-          {swatches.map((token) => (
-            <div key={token} className={styles.swatchStyle}>
-              <span className={`${styles.swatchBlockStyle} ${styles.swatchColourStyle[token]}`} />
-              <span className={styles.swatchLabelStyle}>{token}</span>
-            </div>
-          ))}
+          {swatches.map((token) => {
+            const values = getSwatchValues(token);
+
+            return (
+              <div key={token} className={styles.swatchStyle}>
+                <div className={`${styles.swatchBlockStyle} ${styles.swatchColourStyle[token]}`}>
+                  <div
+                    className={`${styles.swatchValuesStyle} ${styles.swatchValuesLightStyle}`}
+                    style={{ color: values.light.text }}
+                  >
+                    <span>{values.light.hex}</span>
+                    <span>{values.light.oklch}</span>
+                  </div>
+                  <div
+                    className={`${styles.swatchValuesStyle} ${styles.swatchValuesDarkStyle}`}
+                    style={{ color: values.dark.text }}
+                  >
+                    <span>{values.dark.hex}</span>
+                    <span>{values.dark.oklch}</span>
+                  </div>
+                </div>
+                <span className={styles.swatchLabelStyle}>{token}</span>
+              </div>
+            );
+          })}
         </div>
       </Section>
 

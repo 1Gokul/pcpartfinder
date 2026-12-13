@@ -15,7 +15,7 @@ import {
 } from "./Build.css";
 import { useCreateBuild } from "./hooks/useCreateBuild";
 import { createMarkdownTable } from "./utils/markdown";
-import { containsProfanity } from "../../utils/profanity";
+import { useProfanityChecker } from "../../hooks/useProfanityChecker";
 import { visuallyHidden } from "../../styles/common.css";
 import { useSEO } from "../../hooks/useSEO";
 
@@ -31,6 +31,7 @@ export function Build() {
   const buildName = useAtomValue(buildNameAtom);
   const [, navigate] = useLocation();
   const createBuild = useCreateBuild();
+  const profanityChecker = useProfanityChecker();
 
   const [copied, setCopied] = useState(false);
   const copiedResetTimeout = useRef<number | undefined>(undefined);
@@ -40,20 +41,34 @@ export function Build() {
   const buildIsComplete = isBuildComplete(build);
   const hasName = buildName.trim().length > 0;
 
-  const nameContainsProfanity = containsProfanity(buildName);
-  const publishDisabledReason = !hasName
-    ? "Give your build a name before publishing."
-    : nameContainsProfanity
-      ? "Remove profanity from the build name before publishing."
-      : !buildIsComplete
-        ? "Add an item to every category before publishing."
-        : undefined;
+  const getPublishDisabledReason = (): string | undefined => {
+    if (!hasName) {
+      return "Give your build a name before publishing.";
+    }
+
+    if (!profanityChecker) {
+      return "Loading.";
+    }
+
+    if (profanityChecker(buildName)) {
+      return "Remove profanity from the build name before publishing.";
+    }
+
+    if (!buildIsComplete) {
+      return "Add an item to every category before publishing.";
+    }
+
+    return undefined;
+  };
+
+  const publishDisabledReason = getPublishDisabledReason();
 
   const publishDisabled = Boolean(publishDisabledReason) || createBuild.isPending;
 
   useSEO({
     title: "Build your PC",
-    description: "Create a custom PC build by selecting components from each category. Publish and share your build with others.",
+    description:
+      "Create a custom PC build by selecting components from each category. Publish and share your build with others.",
   });
 
   const handlePublish = () => {

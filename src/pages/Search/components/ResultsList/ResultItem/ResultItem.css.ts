@@ -10,18 +10,6 @@ const ResultItemContainerStyleBase = style({
   borderStyle: "solid",
   borderColor: vars.colour.primary,
   fontWeight: 500,
-  selectors: {
-    "&:first-child": {
-      borderTopWidth: "3px",
-    },
-    "&:last-child": {
-      borderBottomWidth: "3px",
-    },
-    "&:nth-child(even)": {
-      backgroundColor: vars.colour.accent,
-    },
-    "&:nth-child(odd)": {},
-  },
   "@media": {
     [breakpoints.desktop]: {
       gridTemplateColumns: "8fr 5fr",
@@ -148,11 +136,6 @@ export const resultItemAddToBuildButtonStyle = style({
     [breakpoints.desktop]: {
       paddingRight: "0.75rem",
       padding: "0",
-      selectors: {
-        [`${ResultItemContainerStyleBase}:first-child &`]: {
-          borderTopWidth: 0,
-        },
-      },
     },
   },
   ":hover": {
@@ -163,9 +146,6 @@ export const resultItemAddToBuildButtonStyle = style({
     backgroundColor: vars.colour.accentHover,
   },
   selectors: {
-    [`${ResultItemContainerStyleBase}:last-child &`]: {
-      borderBottomWidth: 0,
-    },
     [`${ResultItemContainerStyle["itemBeingReplaced"]} &`]: {
       borderBottom: 0,
     },

@@ -12,7 +12,7 @@ import {
   mobileThemeToggleStyle,
   themeToggleStyle,
 } from "./Header.css";
-import logo from "../../assets/logo.svg";
+import logo from "../../assets/logo.svg?inline";
 import { navLinks } from "./constants";
 import { MenuIcon, MoonStar, Sun, XIcon } from "lucide-react";
 import { getPreferredTheme, setTheme, type Theme } from "../../utils/theme";
@@ -46,7 +46,15 @@ export function Header() {
   return (
     <header className={headerWrapperStyle}>
       <div className={headerContainerStyle[isCompact ? "compact" : "default"]}>
-        {!isCompact && <img src={logo} alt="PC Part Finder" className={headerLogoStyle} />}
+        {!isCompact && (
+          <img
+            src={logo}
+            alt="PC Part Finder"
+            width={1015}
+            height={157}
+            className={headerLogoStyle}
+          />
+        )}
 
         <nav className={desktopNavStyle} aria-label="Main">
           {visibleNavLinks.map(({ title, route }) => (

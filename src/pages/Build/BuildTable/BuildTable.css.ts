@@ -32,9 +32,15 @@ const buildNameInputBaseStyle = style([
     margin: "1.5rem auto",
     paddingInline: "0rem",
     textAlign: "center",
-    fontFamily: fonts.mono,
+    fontFamily: fonts.base,
     backgroundColor: vars.colour.paper,
-    letterSpacing: -1,
+    borderColor: "transparent",
+    ":hover": {
+      borderColor: "transparent",
+    },
+    ":focus": {
+      borderColor: vars.colour.primary,
+    },
     "@media": {
       [breakpoints.tablet]: {
         maxWidth: "32rem",
@@ -54,6 +60,7 @@ export const buildNameInputStyle = styleVariants({
       backgroundColor: vars.colour.redBg,
       ":hover": {
         backgroundColor: vars.colour.redBgHover,
+        borderColor: vars.colour.red,
       },
       ":focus": {
         backgroundColor: vars.colour.redBg,

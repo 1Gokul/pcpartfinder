@@ -19,21 +19,14 @@ export const buildAtom = atomWithStorage<BuildAtomType>(
   },
   {
     getItem(key, initialValue) {
-      console.log("[buildStorage] getItem", { key });
       const storedValue = localStorage.getItem(key);
 
       if (storedValue === null) {
-        console.log("[buildStorage] No saved build; using initial value");
         return initialValue;
       }
 
       try {
         const result = safeParse(BuildAtomSchema, JSON.parse(storedValue));
-        console.log("[buildStorage] Validation result", {
-          success: result.success,
-          storedValue,
-          ...(result.success ? { parsedBuild: result.output } : { issues: result.issues }),
-        });
 
         if (result.success) {
           return Categories.reduce<BuildAtomType>((acc, cat) => {
@@ -55,7 +48,6 @@ export const buildAtom = atomWithStorage<BuildAtomType>(
     },
 
     removeItem(key: string) {
-      console.log("[buildStorage] removeItem", { key });
       localStorage.removeItem(key);
     },
   },

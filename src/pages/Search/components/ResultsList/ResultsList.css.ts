@@ -1,12 +1,50 @@
-import { style } from "@vanilla-extract/css";
+import { globalStyle, style } from "@vanilla-extract/css";
 import { skeletonStyle } from "../../../../styles/skeleton.css";
 import { breakpoints, vars } from "../../../../styles/theme.css";
+import { resultItemAddToBuildButtonStyle } from "./ResultItem/ResultItem.css";
 
 export const resultListContainerStyle = style({
   margin: "0 0 2rem",
   padding: 0,
   listStyle: "none",
   boxShadow: `0.5rem 0.5rem 0 ${vars.colour.shadow}`,
+});
+
+export const resultItemLiStyle = style({
+  borderStyle: "solid",
+  borderColor: vars.colour.primary,
+  borderWidth: 0,
+  selectors: {
+    "&:nth-child(even)": {
+      backgroundColor: vars.colour.accent,
+    },
+    "&:nth-child(odd)": {
+      backgroundColor: vars.colour.paper,
+    },
+    "&:first-child": {
+      borderTopWidth: "3px",
+    },
+    "&:last-child": {
+      borderBottomWidth: "3px",
+    },
+  },
+});
+
+/**
+ * The first/last row frame borders now live on the `li` (the real siblings
+ * inside the `ul`), so the add-to-build button needs its own frame edge
+ * removed there instead of on the container div.
+ */
+globalStyle(`${resultItemLiStyle}:first-child ${resultItemAddToBuildButtonStyle}`, {
+  "@media": {
+    [breakpoints.desktop]: {
+      borderTopWidth: 0,
+    },
+  },
+});
+
+globalStyle(`${resultItemLiStyle}:last-child ${resultItemAddToBuildButtonStyle}`, {
+  borderBottomWidth: 0,
 });
 
 export const resultsTextSkeletonStyle = style([

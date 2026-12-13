@@ -150,18 +150,11 @@ export const mobileThemeToggleStyle = style({
 });
 
 export const headerLogoStyle = style({
-  margin: "0 1.5rem",
-  width: "100%",
-  // Let the logo shrink so the nav and theme button stay inside the header border.
-  minWidth: 0,
-  maxWidth: "12.5rem",
+  maxWidth: "100%",
+  height: "auto",
   "@media": {
-    [breakpoints.tablet]: {
-      maxWidth: "15rem",
-    },
-    [breakpoints.desktop]: {
-      maxWidth: "20rem",
-    },
+    [breakpoints.tablet]: {},
+    [breakpoints.desktop]: {},
   },
 });
 
