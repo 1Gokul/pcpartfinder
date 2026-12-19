@@ -172,7 +172,6 @@ export const buildItemDetailsStyle = style({
 
 globalStyle(".category-label", {
   fontFamily: fonts.mono,
-  fontWeight: 700,
 });
 
 globalStyle(`${buildItemDetailsStyle} > *`, { flexShrink: 0 });

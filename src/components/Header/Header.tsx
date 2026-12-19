@@ -14,7 +14,7 @@ import {
 } from "./Header.css";
 import logo from "../../assets/logo.svg?inline";
 import { navLinks } from "./constants";
-import { MenuIcon, MoonStar, Sun, XIcon } from "lucide-react";
+import { GridLinesHorizontal, MoonStar, Sun, XIcon } from "lucide-react";
 import { getPreferredTheme, setTheme, type Theme } from "../../utils/theme";
 
 export function Header() {
@@ -79,7 +79,7 @@ export function Header() {
           {isMobileNavOpen ? (
             <XIcon width="2rem" aria-hidden="true" />
           ) : (
-            <MenuIcon width="2rem" aria-hidden="true" />
+            <GridLinesHorizontal width="2rem" aria-hidden="true" />
           )}
         </button>
 
@@ -127,7 +127,7 @@ export function Header() {
           ) : (
             <Sun width="1.5rem" aria-hidden="true" />
           )}
-          {theme === "dark" ? "Light mode" : "Dark mode"}
+          {theme === "dark" ? "Light" : "Dark"}
         </button>
       </nav>
     </header>

@@ -20,7 +20,6 @@ export const buildViewCategoryStyle = style({
 export const buildViewCategoryHeadingStyle = style({
   fontFamily: fonts.mono,
   fontSize: "1.125rem",
-  fontWeight: 700,
   marginBottom: "0.5rem",
 });
 
@@ -53,7 +52,6 @@ export const buildViewItemMetaStyle = style({
 
 export const buildViewPriceStyle = style({
   fontFamily: fonts.mono,
-  fontWeight: 600,
 });
 
 export const buildViewEmptyStyle = style({

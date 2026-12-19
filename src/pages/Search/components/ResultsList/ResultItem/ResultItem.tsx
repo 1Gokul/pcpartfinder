@@ -6,7 +6,6 @@ import {
   ResultItemDetailGridStyle,
   ResultItemLinkStyle,
   resultItemPriceStyle,
-  ResultItemReplacementText,
 } from "./ResultItem.css";
 import { useAtom } from "jotai";
 import { buildAtom, newBuildItemIdAtom } from "../../../../../atoms/build";
@@ -127,11 +126,6 @@ export function ResultItem({ data }: { data: SearchResultItem }) {
 
   return (
     <>
-      {incomingBuildItemId === data.id && (
-        <div className={ResultItemReplacementText["incoming"]} role="status">
-          Incoming
-        </div>
-      )}
       <div className={ResultItemContainerStyle[getContainerVariant()]}>
         <a href={data.link} target="_blank" rel="noopener" className={ResultItemLinkStyle}>
           {data.name}
@@ -181,7 +175,6 @@ export function ResultItem({ data }: { data: SearchResultItem }) {
               </button>
             </div>
           </div>
-          <div className={ResultItemReplacementText["outgoing"]}>Outgoing</div>
         </>
       )}
     </>

@@ -3,14 +3,16 @@ import { paginationButtonStyle } from "../Pagination/Pagination.css";
 import { breakpoints, fonts } from "../../../../styles/theme.css";
 
 export const resultFilterContainerStyle = style({
-  display: "flex",
+  display: "grid",
+  gridTemplateColumns: "1fr",
   alignItems: "center",
+  placeItems: "start",
   flexWrap: "wrap",
   flexShrink: 0,
-  justifyContent: "space-between",
   gap: "1rem",
   "@media": {
     [breakpoints.tablet]: {
+      gridTemplateColumns: "2fr 1fr",
       justifyContent: "initial",
     },
   },

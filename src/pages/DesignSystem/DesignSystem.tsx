@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 import { browseHeadingStyle } from "../Browse/Browse.css";
 import { visuallyHidden } from "../../styles/common.css";
 import { darkColour, lightColour } from "../../styles/theme.css";
-import { contrastingText, hexToOklch } from "../../utils/colour";
+import { getContrastingTextColour, hexToOklch } from "../../utils/colour";
 import * as styles from "./DesignSystem.css";
 import { useSEO } from "../../hooks/useSEO";
 
@@ -46,7 +46,7 @@ function formatSwatch(hex: string, fallbackText: string) {
   return {
     hex: hex ? hex.toUpperCase() : "transparent",
     oklch: hexToOklch(hex) ?? "transparent",
-    text: contrastingText(hex, fallbackText),
+    text: getContrastingTextColour(hex, fallbackText),
   };
 }
 

@@ -35,7 +35,7 @@ export function BuildTable() {
           value={buildName}
           onChange={(event) => setBuildName(event.target.value)}
           placeholder="Name your build"
-          maxLength={15}
+          maxLength={30}
           className={buildNameInputStyle[buildNameContainsProfanity ? "invalid" : "default"]}
           aria-invalid={buildNameContainsProfanity}
           aria-describedby={buildNameContainsProfanity ? "build-name-error" : undefined}

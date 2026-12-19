@@ -70,7 +70,6 @@ const mobileNavContainerStyleBase = style({
   overflow: "hidden",
   width: "100%",
   maxHeight: "0",
-  backgroundColor: vars.colour.bg,
   borderColor: vars.colour.primary,
   borderStyle: "solid",
   borderWidth: "0 2px",
@@ -103,7 +102,7 @@ export const mobileNavLinkStyle = style({
 });
 
 export const themeToggleStyle = style({
-  display: "flex",
+  display: "none",
   alignItems: "center",
   justifyContent: "center",
   flexShrink: 0,
@@ -119,11 +118,14 @@ export const themeToggleStyle = style({
   },
   "@media": {
     [breakpoints.tablet]: {
+      display: "flex",
       width: "5rem",
       borderLeftWidth: "3px",
     },
-    "screen and (max-width: 767px)": {
-      display: "none",
+  },
+  selectors: {
+    [`${headerContainerStyle["compact"]} &`]: {
+      display: "flex",
     },
   },
 });
@@ -150,12 +152,10 @@ export const mobileThemeToggleStyle = style({
 });
 
 export const headerLogoStyle = style({
+  width: "clamp(11rem, 25vw, 21rem)",
   maxWidth: "100%",
   height: "auto",
-  "@media": {
-    [breakpoints.tablet]: {},
-    [breakpoints.desktop]: {},
-  },
+  marginLeft: "1rem",
 });
 
 export const desktopNavStyle = style({
@@ -172,6 +172,7 @@ export const desktopNavLinkStyle = style({
   fontWeight: "500",
   textAlign: "center",
   width: "7rem",
+  flexShrink: 0,
   borderColor: vars.colour.primary,
   borderStyle: "solid",
   borderWidth: "0 3px 0 0",
@@ -196,12 +197,10 @@ export const desktopNavLinkStyle = style({
       display: "flex",
       alignItems: "center",
       justifyContent: "center",
-      width: "auto",
-      padding: "0 1rem",
+      width: "6rem",
       "@media": {
         [breakpoints.tablet]: {
           width: "7rem",
-          padding: 0,
         },
       },
     },

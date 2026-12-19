@@ -18,8 +18,9 @@ function toLinear(channel: number) {
 }
 
 /**
- * Converts a `#rrggbb` hex colour to an `oklch()` string.
- * Returns `null` when the value is not a solid hex colour (e.g. `transparent`).
+ * Converts a `#rrggbb` hex colour to an `oklch()` string
+ *
+ * Used in the design system page.
  */
 export function hexToOklch(hex: string): string | null {
   const rgb = parseHex(hex);
@@ -57,10 +58,10 @@ export function hexToOklch(hex: string): string | null {
 }
 
 /**
- * Picks a readable text colour (near-black or near-white) for a given
- * background hex colour based on its relative luminance.
+ * Pick a readable text colour (near-black or near-white) for a given
+ * background colour
  */
-export function contrastingText(hex: string, fallback: string): string {
+export function getContrastingTextColour(hex: string, fallback: string): string {
   const rgb = parseHex(hex);
   if (!rgb) {
     return fallback;

@@ -6,7 +6,7 @@ export const logoStyle = style({
   width: "100%",
   maxWidth: "28rem",
   height: "auto",
-  margin: "2rem auto 2rem",
+  margin: "5rem auto 2rem",
   "@media": {
     [breakpoints.tablet]: {
       marginTop: "3.5rem",
@@ -16,10 +16,9 @@ export const logoStyle = style({
   },
 });
 
-export const formHeading = style({
+export const formHeadingBaseStyle = style({
   fontSize: "1.25rem",
   lineHeight: 1.5,
-  fontWeight: 700,
   textAlign: "center",
   color: vars.colour.primary,
   "@media": {
@@ -29,10 +28,12 @@ export const formHeading = style({
   },
 });
 
+export const formHeading = style([formHeadingBaseStyle, { fontWeight: 700 }]);
+
 export const formStyle = style({
   display: "grid",
   gridTemplateColumns: "1fr",
-  gap: "0.5rem",
+  gap: "1rem",
   marginTop: "2rem",
   height: "5rem",
   marginBottom: "5rem",

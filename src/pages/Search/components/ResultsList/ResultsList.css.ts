@@ -10,6 +10,10 @@ export const resultListContainerStyle = style({
   boxShadow: `0.5rem 0.5rem 0 ${vars.colour.shadow}`,
 });
 
+export const resultListContainerNoShadowStyle = style({
+  boxShadow: "none",
+});
+
 export const resultItemLiStyle = style({
   borderStyle: "solid",
   borderColor: vars.colour.primary,
@@ -17,9 +21,6 @@ export const resultItemLiStyle = style({
   selectors: {
     "&:nth-child(even)": {
       backgroundColor: vars.colour.accent,
-    },
-    "&:nth-child(odd)": {
-      backgroundColor: vars.colour.paper,
     },
     "&:first-child": {
       borderTopWidth: "3px",
@@ -30,22 +31,50 @@ export const resultItemLiStyle = style({
   },
 });
 
+export const resultItemReplacementPromptLiStyle = style({
+  selectors: {
+    "&:nth-child(n):nth-child(n)": {
+      backgroundColor: "transparent",
+      borderBottomWidth: 0,
+    },
+    "&::before": {
+      display: "block",
+      content: '"Incoming"',
+      fontWeight: 600,
+      margin: "2rem 0 0.5rem",
+    },
+    "&::after": {
+      display: "block",
+      content: '"Outgoing"',
+      fontWeight: 600,
+      margin: "0.75rem 0 2rem",
+      color: vars.colour.red,
+    },
+  },
+});
+
 /**
  * The first/last row frame borders now live on the `li` (the real siblings
  * inside the `ul`), so the add-to-build button needs its own frame edge
  * removed there instead of on the container div.
  */
-globalStyle(`${resultItemLiStyle}:first-child ${resultItemAddToBuildButtonStyle}`, {
-  "@media": {
-    [breakpoints.desktop]: {
-      borderTopWidth: 0,
+globalStyle(
+  `${resultItemLiStyle}:first-child:not(${resultItemReplacementPromptLiStyle}) ${resultItemAddToBuildButtonStyle}`,
+  {
+    "@media": {
+      [breakpoints.desktop]: {
+        borderTopWidth: 0,
+      },
     },
   },
-});
+);
 
-globalStyle(`${resultItemLiStyle}:last-child ${resultItemAddToBuildButtonStyle}`, {
-  borderBottomWidth: 0,
-});
+globalStyle(
+  `${resultItemLiStyle}:last-child:not(${resultItemReplacementPromptLiStyle}) ${resultItemAddToBuildButtonStyle}`,
+  {
+    borderBottomWidth: 0,
+  },
+);
 
 export const resultsTextSkeletonStyle = style([
   skeletonStyle,

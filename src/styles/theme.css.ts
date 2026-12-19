@@ -106,7 +106,7 @@ export const darkColour = {
 const sharedTokens = {
   font: {
     base: "'Mona Sans Variable', -apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif, Apple Color Emoji, Segoe UI Emoji, Segoe UI Symbol",
-    mono: "'Commit Mono', monospace",
+    mono: "'Departure Mono', monospace",
   },
   space: {
     xs: "0.25rem",

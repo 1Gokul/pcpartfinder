@@ -21,12 +21,10 @@ export function getPreferredTheme(): Theme {
   return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
 }
 
-/** Applies a theme without persisting it. */
 export function applyTheme(theme: Theme) {
   document.documentElement.dataset.theme = theme;
 }
 
-/** Applies and persists a theme. */
 export function setTheme(theme: Theme) {
   applyTheme(theme);
 

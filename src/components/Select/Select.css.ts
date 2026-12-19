@@ -63,7 +63,7 @@ export const SelectTriggerStyle = style({
 export const SelectValueStyle = style({
   selectors: {
     "&[data-placeholder]": {
-      color: vars.colour.secondary,
+      color: vars.colour.primary,
     },
   },
 });
@@ -79,7 +79,7 @@ export const SelectPopupStyle = style({
   boxSizing: "border-box",
   outline: 0,
   border: `3px solid ${vars.colour.primary}`,
-  backgroundColor: vars.colour.inputBg,
+  backgroundColor: vars.colour.bg,
   backgroundClip: "padding-box",
   color: vars.colour.primary,
   minWidth: "var(--anchor-width)",

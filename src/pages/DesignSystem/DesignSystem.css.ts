@@ -110,7 +110,6 @@ export const textColourNameStyle = style({
   fontFamily: fonts.mono,
   fontSize: vars.text.sm,
   color: vars.colour.muted,
-  fontWeight: 600,
 });
 
 export const textPrimaryStyle = style({ color: vars.colour.primary });
@@ -152,7 +151,6 @@ export const swatchValuesStyle = style({
   gap: "0.15rem",
   fontFamily: fonts.mono,
   fontSize: vars.text.xs,
-  fontWeight: 600,
   lineHeight: 1.4,
 });
 

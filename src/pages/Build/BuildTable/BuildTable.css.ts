@@ -1,6 +1,6 @@
 import { fontFace, globalStyle, style, styleVariants } from "@vanilla-extract/css";
 import { fonts, breakpoints, vars } from "../../../styles/theme.css";
-import { formHeading, inputFieldStyle } from "../../Search/Search.css";
+import { formHeadingBaseStyle, inputFieldStyle } from "../../Search/Search.css";
 import { dotsStyle, hideOnMobileStyle } from "./BuildList/BuildList.css";
 
 const barcodeFont = fontFace({
@@ -17,7 +17,7 @@ export const buildTableContainerStyle = style({
 });
 
 export const buildTableHeading = style([
-  formHeading,
+  formHeadingBaseStyle,
   {
     fontFamily: fonts.mono,
     textAlign: "center",

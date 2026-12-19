@@ -7,6 +7,7 @@ export const footerContainerStyle = style({
   gap: "1.25rem",
   padding: "2rem 0",
   placeItems: "center",
+  marginTop: '12.5rem',
   "@media": {
     [breakpoints.tablet]: {
       gridTemplateColumns: "repeat(3, minmax(0, 1fr))",

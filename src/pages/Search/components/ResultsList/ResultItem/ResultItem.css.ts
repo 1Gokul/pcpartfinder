@@ -28,33 +28,19 @@ export const ResultItemContainerStyle = styleVariants({
    */
   disableDuringReplacementPrompt: [
     ResultItemContainerStyleBase,
-    { pointerEvents: "none", filter: "brightness(70%)" },
+    { pointerEvents: "none", color: vars.colour.muted },
   ],
   itemBeingReplaced: [
     ResultItemContainerStyleBase,
     {
       color: "#FFF",
-      selectors: {
-        "&:nth-child(even)": {
-          backgroundColor: vars.colour.red,
-        },
-        "&:nth-child(odd)": {
-          backgroundColor: vars.colour.red,
-        },
-      },
+      backgroundColor: vars.colour.red,
     },
   ],
   alreadyInBuild: [
     ResultItemContainerStyleBase,
     {
-      selectors: {
-        "&:nth-child(even)": {
-          backgroundColor: vars.colour.gold,
-        },
-        "&:nth-child(odd)": {
-          backgroundColor: vars.colour.gold,
-        },
-      },
+      backgroundColor: vars.colour.gold,
     },
   ],
 });
@@ -62,20 +48,24 @@ export const ResultItemContainerStyle = styleVariants({
 export const ResultItemLinkStyle = style({
   padding: "1rem 1rem 0.5rem",
   color: vars.colour.primary,
-  textUnderlineOffset: "0.5rem",
   selectors: {
     [`${ResultItemContainerStyle["itemBeingReplaced"]} &`]: {
       color: "#FFF",
     },
+    [`${ResultItemContainerStyle["disableDuringReplacementPrompt"]} &`]: {
+      color: vars.colour.muted,
+    },
   },
-  ":hover": {
-    textDecoration: "underline",
-    color: vars.colour.accentTextHover,
-    textUnderlineOffset: "0.75rem",
-  },
+
   "@media": {
     [breakpoints.desktop]: {
+      textUnderlineOffset: "0.5rem",
       padding: "1.25rem",
+      ":hover": {
+        textDecoration: "underline",
+        color: vars.colour.accentTextHover,
+        textUnderlineOffset: "0.75rem",
+      },
     },
     [breakpoints.wide]: {
       padding: "1.5rem",
@@ -95,7 +85,6 @@ export const ResultItemDetailGridStyle = style({
   "@media": {
     [breakpoints.tablet]: {
       gridTemplateColumns: "2fr 1.5fr 1.5fr",
-      padding: "0",
     },
   },
   height: "100%",
@@ -114,14 +103,11 @@ globalStyle(`${ResultItemDetailGridStyle} > .result-store`, {
 });
 
 export const resultItemPriceStyle = style({
-  fontWeight: "600",
   fontFamily: fonts.mono,
 });
 
 export const resultItemAddToBuildButtonStyle = style({
   appearance: "none",
-  background: "none",
-  boxSizing: "border-box",
   backgroundClip: "padding-box",
   display: "flex",
   alignItems: "center",
@@ -134,7 +120,6 @@ export const resultItemAddToBuildButtonStyle = style({
   justifyContent: "center",
   "@media": {
     [breakpoints.desktop]: {
-      paddingRight: "0.75rem",
       padding: "0",
     },
   },
@@ -146,9 +131,6 @@ export const resultItemAddToBuildButtonStyle = style({
     backgroundColor: vars.colour.accentHover,
   },
   selectors: {
-    [`${ResultItemContainerStyle["itemBeingReplaced"]} &`]: {
-      borderBottom: 0,
-    },
     [`${ResultItemContainerStyle["itemBeingReplaced"]} &:hover`]: {
       backgroundColor: vars.colour.redHover,
     },
@@ -157,24 +139,4 @@ export const resultItemAddToBuildButtonStyle = style({
     },
   },
   height: "100%",
-});
-
-const ResultItemReplacementTextBase = style({
-  fontWeight: 600,
-});
-
-export const ResultItemReplacementText = styleVariants({
-  incoming: [
-    ResultItemReplacementTextBase,
-    {
-      margin: "2rem 0 0.5rem",
-    },
-  ],
-  outgoing: [
-    ResultItemReplacementTextBase,
-    {
-      margin: "0.75rem 0 2rem",
-      color: vars.colour.red,
-    },
-  ],
 });

@@ -4,6 +4,8 @@ import type { SearchParams } from "../../types/searchResult";
 import { ResultItem } from "./ResultItem/ResultItem";
 import {
   resultFilterSkeletonStyle,
+  resultItemReplacementPromptLiStyle,
+  resultListContainerNoShadowStyle,
   resultListContainerStyle,
   resultItemLiStyle,
   resultsItemSkeletonStyle,
@@ -90,10 +92,24 @@ export function ResultsList() {
   return (
     <>
       <Pagination currentPage={page} totalResults={data?.total ?? 0} />
-      <ul className={resultListContainerStyle} aria-label="Search results">
+      <ul
+        className={
+          incomingBuildItemId
+            ? `${resultListContainerStyle} ${resultListContainerNoShadowStyle}`
+            : resultListContainerStyle
+        }
+        aria-label="Search results"
+      >
         {data?.total > 0 &&
           data.results.map((item) => (
-            <li key={item.id} className={resultItemLiStyle}>
+            <li
+              key={item.id}
+              className={
+                incomingBuildItemId === item.id
+                  ? `${resultItemLiStyle} ${resultItemReplacementPromptLiStyle}`
+                  : resultItemLiStyle
+              }
+            >
               <ResultItem data={item} />
             </li>
           ))}

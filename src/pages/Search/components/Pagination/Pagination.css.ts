@@ -49,7 +49,6 @@ export const paginationButtonStyle = styleVariants({
     paginationButtonBaseStyle,
     {
       backgroundColor: vars.colour.accent,
-      fontWeight: 500,
     },
   ],
 });
