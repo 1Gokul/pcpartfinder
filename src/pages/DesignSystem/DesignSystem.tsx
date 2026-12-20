@@ -96,7 +96,6 @@ export function DesignSystem() {
           felt.
         </p>
       </header>
-
       <Section title="Typography">
         <div className={styles.stackStyle}>
           <p className={styles.introStyle}>
@@ -125,7 +124,6 @@ export function DesignSystem() {
           </div>
         </div>
       </Section>
-
       <Section title="Text colours">
         <div className={styles.stackStyle}>
           {textColours.map((colour) => (
@@ -138,7 +136,6 @@ export function DesignSystem() {
           ))}
         </div>
       </Section>
-
       <Section title="Monospace">
         <div className={styles.stackStyle}>
           <p className={styles.introStyle}>
@@ -152,8 +149,8 @@ export function DesignSystem() {
               Departure Mono
               <span className={visuallyHidden}> (opens in a new tab)</span>
             </a>{" "}
-            for prices, specs and identifiers. This is a very cool-looking pixel font. It looks perfect on
-            the paper bill in the build page.
+            for prices, specs and identifiers. This is a very cool-looking pixel font. It looks
+            perfect on the paper bill in the build page.
           </p>
           <div className={styles.stackStyle}>
             <div className={styles.monospaceRowStyle}>
@@ -167,7 +164,34 @@ export function DesignSystem() {
           </div>
         </div>
       </Section>
-
+      <Section title="Barcode">
+        <div className={styles.stackStyle}>
+          <p className={styles.introStyle}>
+            As the builds are shown as a paper bill, I showed the build id in a barcode font for
+            some extra oomph if you may. The font I used is{" "}
+            <a
+              href="https://graphicore.github.io/librebarcode/documentation/code128.html"
+              target="_blank"
+              rel="noreferrer"
+              className={styles.linkStyle}
+            >
+              Libre Barcode 128
+              <span className={visuallyHidden}> (opens in a new tab)</span>
+            </a>
+            .
+          </p>
+          <div className={styles.stackStyle}>
+            <div className={styles.monospaceRowStyle}>
+              <span className={styles.barcodeSampleStyle}>hero-of-kvatch</span>
+              <span className={styles.textColourNameStyle}>hero-of-kvatch</span>
+            </div>
+            <div className={styles.monospaceRowStyle}>
+              <span className={styles.barcodeSampleStyle}>this-is-snake</span>
+              <span className={styles.textColourNameStyle}>this-is-snake</span>
+            </div>
+          </div>
+        </div>
+      </Section>
       <Section title="Colour">
         <div className={styles.swatchGridStyle}>
           {swatches.map((token) => {
@@ -197,7 +221,6 @@ export function DesignSystem() {
           })}
         </div>
       </Section>
-
       <Section title="Buttons">
         <p className={styles.bodyStyle}>
           Buttons have shadows only in light mode. On hover they move up using translate().
@@ -218,7 +241,6 @@ export function DesignSystem() {
           ))}
         </div>
       </Section>
-
       <Section title="Links">
         <div className={styles.rowStyle}>
           {linkStates.map((item) => (
@@ -236,7 +258,6 @@ export function DesignSystem() {
           ))}
         </div>
       </Section>
-
       <Section title="Form input">
         <div className={styles.fieldStyle}>
           <label className={styles.labelStyle} htmlFor="design-system-input">

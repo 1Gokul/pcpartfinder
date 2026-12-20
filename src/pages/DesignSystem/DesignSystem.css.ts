@@ -1,4 +1,5 @@
 import { style, styleVariants } from "@vanilla-extract/css";
+import { barcodeFont } from "../../styles/fonts.css";
 import { fonts, vars } from "../../styles/theme.css";
 
 export const pageStyle = style({
@@ -123,6 +124,13 @@ export const inlineCodeStyle = style({
   backgroundColor: "transparent",
   fontFamily: fonts.mono,
   fontSize: vars.text.lg,
+});
+
+export const barcodeSampleStyle = style({
+  fontFamily: barcodeFont,
+  fontSize: vars.text["3xl"],
+  lineHeight: 1,
+  color: vars.colour.primary,
 });
 
 /* Colour */
