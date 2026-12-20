@@ -30,7 +30,6 @@ const textColours = [
 
 const swatches = [
   "bg",
-  "inputBg",
   "primary",
   "secondary",
   "muted",

@@ -51,7 +51,7 @@ export function createMarkdownTable(build: BuildAtomType, buildName?: string): s
   ]);
 
   return [
-    title ? `# ${title} build` : "# My PC build",
+    title ? `# ${title}` : "# My PC",
     "",
     "| Category | Component | Store | Price |",
     "| --- | --- | --- | --- |",

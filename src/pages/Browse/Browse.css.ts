@@ -45,7 +45,7 @@ export const categoryCardStyle = style({
   flexDirection: "column",
   justifyContent: "space-between",
   border: `3px solid ${vars.colour.primary}`,
-  backgroundColor: vars.colour.inputBg,
+  backgroundColor: "transparent",
   boxShadow: `0.45rem 0.45rem 0 ${vars.colour.shadow}`,
   padding: "1.25rem",
   ":hover": {

@@ -52,6 +52,9 @@ export const ResultItemLinkStyle = style({
     [`${ResultItemContainerStyle["itemBeingReplaced"]} &`]: {
       color: "#FFF",
     },
+    [`${ResultItemContainerStyle["itemBeingReplaced"]} &:hover`]: {
+      color: "#FFF",
+    },
     [`${ResultItemContainerStyle["disableDuringReplacementPrompt"]} &`]: {
       color: vars.colour.muted,
     },

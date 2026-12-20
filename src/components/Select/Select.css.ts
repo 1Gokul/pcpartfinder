@@ -27,7 +27,7 @@ export const SelectTriggerStyle = style({
   outline: 0,
   border: "3px solid",
   borderColor: vars.colour.primary,
-  backgroundColor: vars.colour.inputBg,
+  backgroundColor: "transparent",
   fontFamily: "inherit",
   fontSize: "1rem",
   lineHeight: 1,
@@ -100,7 +100,7 @@ export const SelectPopupStyle = style({
 
 export const SelectScrollArrowStyle = style({
   width: "100%",
-  backgroundColor: vars.colour.inputBg,
+  backgroundColor: "transparent",
   zIndex: 1,
   textAlign: "center",
   cursor: "default",

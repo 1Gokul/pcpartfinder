@@ -54,14 +54,14 @@ export const inputFieldStyle = style({
   padding: "1rem 1.25rem",
   border: "3px solid",
   borderColor: vars.colour.primary,
-  backgroundColor: vars.colour.inputBg,
+  backgroundColor: "transparent",
   color: vars.colour.primary,
   "::placeholder": {
     color: vars.colour.muted,
   },
   ":hover": { borderColor: vars.colour.primary },
   ":focus": {
-    backgroundColor: vars.colour.inputBg,
+    backgroundColor: "transparent",
     borderColor: vars.colour.primary,
     boxShadow: `0 0 0 1px ${vars.colour.accentHover}`,
     outline: `1px solid ${vars.colour.accentHover}`,
@@ -75,7 +75,7 @@ export const inputFieldStyle = style({
 
 export const buttonStyle = style({
   textAlign: "center",
-  backgroundColor: vars.colour.inputBg,
+  backgroundColor: "transparent",
   boxShadow: `0.2rem 0.2rem 0 ${vars.colour.shadow}`,
   border: `3px solid ${vars.colour.primary}`,
   ":hover": {

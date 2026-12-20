@@ -1,6 +1,7 @@
 import { Redirect, Route, Switch } from "wouter";
 import { Build } from "../../pages/Build/Build";
 import { BuildView } from "../../pages/Build/BuildView";
+import { Builds } from "../../pages/Builds/Builds";
 import { Browse } from "../../pages/Browse/Browse";
 import { DesignSystem } from "../../pages/DesignSystem/DesignSystem";
 import { Search } from "../../pages/Search/Search";
@@ -21,6 +22,7 @@ export function Layout() {
           <Route path="/browse" component={Browse} />
           <Route path="/build" component={Build} />
           <Route path="/build/:id" component={BuildView} />
+          <Route path="/builds" component={Builds} />
           <Route path="/design" component={DesignSystem} />
           <Route path="/">
             <Redirect to="/search" />

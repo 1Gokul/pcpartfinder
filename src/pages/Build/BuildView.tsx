@@ -1,9 +1,9 @@
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, Import } from "lucide-react";
 import { useSetAtom } from "jotai";
 import { toast } from "sonner";
 import { useLocation, useParams } from "wouter";
 import { useHistoryState } from "wouter/use-browser-location";
-import { buildAtom, buildNameAtom } from "../../atoms/build";
+import { buildAtom } from "../../atoms/build";
 import { Categories, categoryLimits } from "../../constants/categories";
 import {
   buildLargePriceStyle,
@@ -16,10 +16,13 @@ import {
 import { BuildItemRow } from "./BuildTable/BuildList/BuildItemRow";
 import { buildListStyle } from "./BuildTable/BuildList/BuildList.css";
 import {
+  buildUseButtonWrapperStyle,
+  buildUseHintStyle,
   buildViewActionsStyle,
   buildViewEmptyStyle,
   buildViewHeadingStyle,
   buildViewStatusStyle,
+  buildViewTimestampStyle,
   buildViewWarningStyle,
 } from "./BuildView.css";
 import { publishButtonStyle } from "./Build.css";
@@ -38,12 +41,33 @@ export function BuildView() {
   const historyState = useHistoryState<PublishedBuild | null>();
   const [, navigate] = useLocation();
   const setBuild = useSetAtom(buildAtom);
-  const setBuildName = useSetAtom(buildNameAtom);
 
   const buildFromState = historyState?.id === id ? historyState : null;
 
   const { data, isLoading, isError } = useGetBuild(buildFromState ? undefined : id);
   const publishedBuild = buildFromState ?? data;
+
+  const total = publishedBuild
+    ? Categories.reduce(
+        (buildTotal, category) =>
+          buildTotal +
+          (publishedBuild.build[category] ?? []).reduce(
+            (categoryTotal, item) => categoryTotal + (item.price ?? 0),
+            0,
+          ),
+        0,
+      )
+    : 0;
+
+  useSEO({
+    title: publishedBuild ? publishedBuild.name : "Build",
+    description: publishedBuild
+      ? `View ${publishedBuild.name} - a custom PC build with ${
+          Categories.filter((cat) => (publishedBuild.build[cat] ?? []).length > 0).length
+        } components. Total: ₹${total.toLocaleString("en-IN")}.`
+      : "View a published custom PC build.",
+    ogType: "article",
+  });
 
   if (isLoading) {
     return (
@@ -63,24 +87,20 @@ export function BuildView() {
 
   const { build, name } = publishedBuild;
 
-  const createdAtTime = publishedBuild.createdAt ? Date.parse(publishedBuild.createdAt) : Number.NaN;
+  const createdAtTime = publishedBuild.createdAt
+    ? Date.parse(publishedBuild.createdAt)
+    : Number.NaN;
+  const formattedCreatedAt = Number.isFinite(createdAtTime)
+    ? new Intl.DateTimeFormat("en-IN", {
+        dateStyle: "medium",
+        timeStyle: "short",
+        timeZone: "Asia/Kolkata",
+      }).format(createdAtTime)
+    : null;
   const now = Date.now();
   const buildAge = Number.isFinite(createdAtTime) ? now - createdAtTime : null;
   const isMoreThanTwoWeeksOld = buildAge !== null && buildAge > TWO_WEEKS_MS;
   const canUseBuild = buildAge !== null && buildAge <= ONE_WEEK_MS;
-
-  const total = Categories.reduce(
-    (buildTotal, category) =>
-      buildTotal +
-      (build[category] ?? []).reduce((categoryTotal, item) => categoryTotal + (item.price ?? 0), 0),
-    0,
-  );
-
-  useSEO({
-    title: `${name} build`,
-    description: `View ${name} - a custom PC build with ${Categories.filter((cat) => (build[cat] ?? []).length > 0).length} components. Total: ₹${total.toLocaleString("en-IN")}.`,
-    ogType: "article",
-  });
 
   const handleUseBuild = () => {
     if (!canUseBuild) {
@@ -93,7 +113,6 @@ export function BuildView() {
     }, {} as BuildAtomType);
 
     setBuild(copiedBuild);
-    setBuildName(name);
     toast.success("Build copied to your build page.");
     navigate("/build");
   };
@@ -101,25 +120,41 @@ export function BuildView() {
   return (
     <>
       <div className={buildViewActionsStyle}>
-        <button
-          type="button"
-          className={publishButtonStyle}
-          disabled={!canUseBuild}
-          aria-disabled={!canUseBuild}
-          title={
-            canUseBuild
-              ? undefined
-              : "This build is more than a week old and can no longer be copied."
-          }
-          onClick={handleUseBuild}
-        >
-          Use build
-        </button>
+        <div className={buildUseButtonWrapperStyle}>
+          <button
+            type="button"
+            className={publishButtonStyle}
+            disabled={!canUseBuild}
+            aria-disabled={!canUseBuild}
+            aria-describedby="use-build-hint"
+            title={
+              canUseBuild
+                ? undefined
+                : "This build is more than a week old and can no longer be copied."
+            }
+            onClick={handleUseBuild}
+          >
+            Import this build
+            <Import size={20} strokeWidth={1.5} aria-hidden="true" />
+          </button>
+
+          <p id="use-build-hint" className={buildUseHintStyle}>
+            Components no longer found in the database in the past week will not be copied into your
+            build.
+          </p>
+        </div>
       </div>
 
       <section className={buildTableContainerStyle}>
         <div className={buildTableStyle}>
           <h1 className={buildViewHeadingStyle}>{name}</h1>
+
+          {formattedCreatedAt && (
+            <p className={buildViewTimestampStyle}>
+              Published{" "}
+              <time dateTime={publishedBuild.createdAt ?? undefined}>{formattedCreatedAt}</time> IST
+            </p>
+          )}
 
           {isMoreThanTwoWeeksOld && (
             <p className={buildViewWarningStyle} role="note">

@@ -1,13 +1,14 @@
 import { useAtomValue } from "jotai";
-import { ClipboardCheck, ClipboardCopy, Loader2, Send } from "lucide-react";
+import { ClipboardCheck, ClipboardCopy, LayoutGrid, Loader2, Send } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { toast } from "sonner";
-import { useLocation } from "wouter";
+import { Link, useLocation } from "wouter";
 import { buildAtom, buildNameAtom } from "../../atoms/build";
 import { Categories } from "../../constants/categories";
 import type { BuildAtomType } from "../../types/build";
 import { BuildTable } from "./BuildTable/BuildTable";
 import {
+  browseBuildsButtonStyle,
   buildActionsStyle,
   copyMarkdownButtonStyle,
   publishButtonStyle,
@@ -18,6 +19,7 @@ import { createMarkdownTable } from "./utils/markdown";
 import { useProfanityChecker } from "../../hooks/useProfanityChecker";
 import { visuallyHidden } from "../../styles/common.css";
 import { useSEO } from "../../hooks/useSEO";
+import { buildViewActionsStyle } from "./BuildView.css";
 
 /**
  * Build publish button will be disabled if the
@@ -103,6 +105,12 @@ export function Build() {
   return (
     <>
       <h1 className={visuallyHidden}>Your build</h1>
+      <div className={buildViewActionsStyle}>
+        <Link href="/builds" className={browseBuildsButtonStyle}>
+          Browse builds
+          <LayoutGrid size={20} strokeWidth={1.5} aria-hidden="true" />
+        </Link>
+      </div>
       <BuildTable />
 
       <div className={buildActionsStyle}>

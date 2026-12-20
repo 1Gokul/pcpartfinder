@@ -120,7 +120,7 @@ export const textErrorStyle = style({ color: vars.colour.red });
 
 export const inlineCodeStyle = style({
   padding: "0.1rem 0.3rem",
-  backgroundColor: vars.colour.inputBg,
+  backgroundColor: "transparent",
   fontFamily: fonts.mono,
   fontSize: vars.text.lg,
 });
@@ -173,7 +173,6 @@ export const swatchValuesDarkStyle = style({
 
 export const swatchColourStyle = styleVariants({
   bg: { backgroundColor: vars.colour.bg },
-  inputBg: { backgroundColor: vars.colour.inputBg },
   primary: { backgroundColor: vars.colour.primary },
   secondary: { backgroundColor: vars.colour.secondary },
   muted: { backgroundColor: vars.colour.muted },
@@ -208,7 +207,7 @@ export const demoLabelStyle = style({
 export const buttonStyle = style({
   padding: "0.5rem 1rem",
   border: `1px solid ${vars.colour.primary}`,
-  backgroundColor: vars.colour.inputBg,
+  backgroundColor: "transparent",
   boxShadow: vars.shadow.sm,
   color: vars.colour.primary,
   fontFamily: fonts.base,
@@ -232,7 +231,7 @@ export const buttonStyle = style({
       opacity: 0.45,
       transform: "none",
       boxShadow: vars.shadow.sm,
-      backgroundColor: vars.colour.inputBg,
+      backgroundColor: "transparent",
     },
     "&:focus-visible, &[data-state='focus']": {
       outline: `2px solid ${vars.colour.accentTextHover}`,
@@ -281,7 +280,7 @@ export const labelStyle = style({
 export const inputStyle = style({
   padding: "0.5rem 0.75rem",
   border: `1px solid ${vars.colour.primary}`,
-  backgroundColor: vars.colour.inputBg,
+  backgroundColor: "transparent",
   color: vars.colour.primary,
   fontFamily: fonts.base,
   fontSize: vars.text.base,

@@ -2,6 +2,7 @@ import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import App from "./App.tsx";
 import "./styles/theme.css.ts";
+import "./styles/toaster.css.ts";
 import { applyTheme, getPreferredTheme } from "./utils/theme";
 
 // Set before the first render so the correct token set is already on <html>.

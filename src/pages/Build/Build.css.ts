@@ -53,8 +53,7 @@ const buildActionButtonStyle = style([
 
 export const publishButtonStyle = style([buildActionButtonStyle]);
 
-/** Secondary action: same shape, no fill colour. */
-export const copyMarkdownButtonStyle = style([
+const secondaryBuildActionButtonStyle = style([
   buildActionButtonStyle,
   {
     color: vars.colour.primary,
@@ -76,6 +75,10 @@ export const copyMarkdownButtonStyle = style([
     },
   },
 ]);
+
+export const copyMarkdownButtonStyle = style([secondaryBuildActionButtonStyle]);
+
+export const browseBuildsButtonStyle = style([secondaryBuildActionButtonStyle]);
 
 const spin = keyframes({
   from: { transform: "rotate(0deg)" },
