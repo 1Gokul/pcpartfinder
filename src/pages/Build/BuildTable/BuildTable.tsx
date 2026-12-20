@@ -6,11 +6,10 @@ import {
   buildLargePriceStyle,
   starSeparator,
   totalCostStyle,
-  compatibilityDisclaimerStyle,
   buildNameInputStyle,
 } from "./BuildTable.css";
-import { ArrowUpRight } from "lucide-react";
 import { BuildList } from "./BuildList/BuildList";
+import { BuildDisclaimers } from "../BuildDisclaimers";
 import { visuallyHidden } from "../../../styles/common.css";
 import { useProfanityChecker } from "../../../hooks/useProfanityChecker";
 
@@ -63,26 +62,7 @@ export function BuildTable() {
                 .toLocaleString("en-IN")}
           </span>
         </p>
-        <p className={compatibilityDisclaimerStyle}>
-          Please read about compatibility of motherboards and CPUs before finalizing your build.
-          First check the type of CPU socket that the motherboard supports for eg. AMD Socket AM5 /
-          Intel Socket 1851 and also check the "Supported CPUs" lists on the mobo manufacturers'
-          website.{" "}
-          <a
-            href="https://www.gigabyte.com/Motherboard/B550M-C/support#Support-Cpu-Support"
-            target="_blank"
-            rel="noreferrer"
-          >
-            An example
-            <span className={visuallyHidden}> (opens in a new tab)</span>
-            <ArrowUpRight
-              size={20}
-              strokeWidth={1}
-              style={{ marginTop: "0.1rem" }}
-              aria-hidden="true"
-            />
-          </a>
-        </p>
+        <BuildDisclaimers />
       </div>
     </div>
   );

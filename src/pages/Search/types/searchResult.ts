@@ -8,6 +8,8 @@ export const SearchResultItemSchema = v.object({
   link: v.string(),
   store: v.string(),
   id: v.string(),
+  lastFound: v.optional(v.nullable(v.string())),
+  currentPrice: v.optional(v.nullable(v.number())),
 });
 
 export type SearchResultItem = v.InferOutput<typeof SearchResultItemSchema>;

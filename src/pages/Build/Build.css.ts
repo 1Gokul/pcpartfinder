@@ -78,7 +78,40 @@ const secondaryBuildActionButtonStyle = style([
 
 export const copyMarkdownButtonStyle = style([secondaryBuildActionButtonStyle]);
 
+export const copyLinkButtonStyle = style([secondaryBuildActionButtonStyle]);
+
 export const browseBuildsButtonStyle = style([secondaryBuildActionButtonStyle]);
+
+export const clearBuildButtonStyle = style([
+  secondaryBuildActionButtonStyle,
+  {
+    color: vars.colour.red,
+    borderColor: vars.colour.red,
+    ":hover": {
+      backgroundColor: vars.colour.redBgHover,
+    },
+    ":active": {
+      backgroundColor: vars.colour.redBgHover,
+    },
+  },
+]);
+
+export const confirmClearBuildButtonStyle = style([
+  buildActionButtonStyle,
+  {
+    backgroundColor: vars.colour.red,
+    color: "#FFF",
+    borderColor: vars.colour.red,
+    ":hover": {
+      backgroundColor: vars.colour.redHover,
+    },
+    ":active": {
+      backgroundColor: vars.colour.redHover,
+    },
+  },
+]);
+
+export const cancelClearBuildButtonStyle = style([secondaryBuildActionButtonStyle]);
 
 const spin = keyframes({
   from: { transform: "rotate(0deg)" },

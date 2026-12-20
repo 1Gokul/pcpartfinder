@@ -141,16 +141,46 @@ export const deleteButtonStyle = styleVariants({
   ],
 });
 
-export const buildSmallPriceStyle = style({
-  display: "inline",
-  fontFamily: fonts.mono,
-  color: vars.colour.primary,
-  fontSize: "1.25rem",
+export const buildSmallPriceContainerStyle = style({
+  display: "flex",
+  flexDirection: "column",
+  alignItems: "flex-start",
   "@media": {
     [breakpoints.tablet]: {
       display: "none",
     },
   },
+});
+
+export const buildSmallPriceStyle = style({
+  display: "inline",
+  fontFamily: fonts.mono,
+  color: vars.colour.primary,
+  fontSize: "1.25rem",
+});
+
+export const buildLargePriceContainerStyle = style({
+  display: "none",
+  "@media": {
+    [breakpoints.tablet]: {
+      display: "block",
+      alignSelf: "end",
+    },
+  },
+});
+
+const priceChangeStyleBase = style({
+  display: "block",
+  marginTop: "0.125rem",
+  fontFamily: fonts.mono,
+  fontSize: "0.875rem",
+  lineHeight: 1.2,
+  whiteSpace: "nowrap",
+});
+
+export const buildPriceChangeStyle = styleVariants({
+  increase: [priceChangeStyleBase, { color: vars.colour.red }],
+  decrease: [priceChangeStyleBase, { color: vars.colour.secondary }],
 });
 
 export const buildItemDetailsStyle = style({

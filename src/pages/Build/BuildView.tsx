@@ -1,32 +1,34 @@
-import { ArrowUpRight, Import } from "lucide-react";
+import { Check, ClipboardCheck, ClipboardCopy, Import, Link2 } from "lucide-react";
 import { useSetAtom } from "jotai";
+import { useEffect, useRef, useState } from "react";
 import { toast } from "sonner";
 import { useLocation, useParams } from "wouter";
 import { useHistoryState } from "wouter/use-browser-location";
 import { buildAtom } from "../../atoms/build";
 import { Categories, categoryLimits } from "../../constants/categories";
 import {
+  barcode,
   buildLargePriceStyle,
   buildTableContainerStyle,
   buildTableStyle,
-  compatibilityDisclaimerStyle,
   starSeparator,
   totalCostStyle,
 } from "./BuildTable/BuildTable.css";
+import { BuildDisclaimers } from "./BuildDisclaimers";
 import { BuildItemRow } from "./BuildTable/BuildList/BuildItemRow";
 import { buildListStyle } from "./BuildTable/BuildList/BuildList.css";
 import {
-  buildUseButtonWrapperStyle,
-  buildUseHintStyle,
-  buildViewActionsStyle,
-  buildViewEmptyStyle,
+  buildViewActionBarStyle,
+  buildViewActionSectionStyle,
+  buildViewDisclaimerStyle,
   buildViewHeadingStyle,
   buildViewStatusStyle,
   buildViewTimestampStyle,
   buildViewWarningStyle,
 } from "./BuildView.css";
-import { publishButtonStyle } from "./Build.css";
+import { copyLinkButtonStyle, copyMarkdownButtonStyle, publishButtonStyle } from "./Build.css";
 import { useGetBuild } from "./hooks/useGetBuild";
+import { createMarkdownTable } from "./utils/markdown";
 import type { PublishedBuild } from "./types/build";
 import type { BuildAtomType } from "../../types/build";
 import { useSEO } from "../../hooks/useSEO";
@@ -36,11 +38,32 @@ const stars = " * ".repeat(100);
 const ONE_WEEK_MS = 7 * 24 * 60 * 60 * 1000;
 const TWO_WEEKS_MS = 2 * ONE_WEEK_MS;
 
+const isRecentlyFound = (lastFound: string | null | undefined, now: number) => {
+  if (!lastFound) {
+    return false;
+  }
+
+  const lastFoundTime = Date.parse(lastFound);
+
+  return Number.isFinite(lastFoundTime) && now - lastFoundTime <= ONE_WEEK_MS;
+};
+
 export function BuildView() {
   const { id } = useParams<{ id: string }>();
   const historyState = useHistoryState<PublishedBuild | null>();
   const [, navigate] = useLocation();
   const setBuild = useSetAtom(buildAtom);
+
+  const [copied, setCopied] = useState<"link" | "markdown" | null>(null);
+  const copiedResetTimeout = useRef<number | undefined>(undefined);
+
+  useEffect(() => () => window.clearTimeout(copiedResetTimeout.current), []);
+
+  const markCopied = (target: "link" | "markdown") => {
+    setCopied(target);
+    window.clearTimeout(copiedResetTimeout.current);
+    copiedResetTimeout.current = window.setTimeout(() => setCopied(null), 3000);
+  };
 
   const buildFromState = historyState?.id === id ? historyState : null;
 
@@ -101,6 +124,9 @@ export function BuildView() {
   const buildAge = Number.isFinite(createdAtTime) ? now - createdAtTime : null;
   const isMoreThanTwoWeeksOld = buildAge !== null && buildAge > TWO_WEEKS_MS;
   const canUseBuild = buildAge !== null && buildAge <= ONE_WEEK_MS;
+  const hasUnavailableComponents = Categories.some((category) =>
+    (build[category] ?? []).some((item) => !isRecentlyFound(item.lastFound, now)),
+  );
 
   const handleUseBuild = () => {
     if (!canUseBuild) {
@@ -108,7 +134,9 @@ export function BuildView() {
     }
 
     const copiedBuild = Categories.reduce<BuildAtomType>((acc, category) => {
-      acc[category] = (build[category] ?? []).slice(0, categoryLimits[category]);
+      acc[category] = (build[category] ?? [])
+        .filter((item) => isRecentlyFound(item.lastFound, now))
+        .slice(0, categoryLimits[category]);
       return acc;
     }, {} as BuildAtomType);
 
@@ -117,34 +145,26 @@ export function BuildView() {
     navigate("/build");
   };
 
+  const handleCopyLink = async () => {
+    try {
+      await navigator.clipboard.writeText(window.location.href);
+      markCopied("link");
+    } catch {
+      toast.error("Could not copy the link to your clipboard.");
+    }
+  };
+
+  const handleCopyAsMarkdown = async () => {
+    try {
+      await navigator.clipboard.writeText(createMarkdownTable(build, name));
+      markCopied("markdown");
+    } catch {
+      toast.error("Could not copy the build to your clipboard.");
+    }
+  };
+
   return (
     <>
-      <div className={buildViewActionsStyle}>
-        <div className={buildUseButtonWrapperStyle}>
-          <button
-            type="button"
-            className={publishButtonStyle}
-            disabled={!canUseBuild}
-            aria-disabled={!canUseBuild}
-            aria-describedby="use-build-hint"
-            title={
-              canUseBuild
-                ? undefined
-                : "This build is more than a week old and can no longer be copied."
-            }
-            onClick={handleUseBuild}
-          >
-            Import this build
-            <Import size={20} strokeWidth={1.5} aria-hidden="true" />
-          </button>
-
-          <p id="use-build-hint" className={buildUseHintStyle}>
-            Components no longer found in the database in the past week will not be copied into your
-            build.
-          </p>
-        </div>
-      </div>
-
       <section className={buildTableContainerStyle}>
         <div className={buildTableStyle}>
           <h1 className={buildViewHeadingStyle}>{name}</h1>
@@ -165,15 +185,19 @@ export function BuildView() {
           {Categories.map((category) => {
             const items = build[category] ?? [];
 
+            if (items.length === 0) {
+              return null;
+            }
+
             return (
               <ul key={category} className={buildListStyle}>
-                {items.length ? (
-                  items.map((item, index) => (
-                    <BuildItemRow key={`${category}-${item.id}-${index}`} item={item} />
-                  ))
-                ) : (
-                  <li className={buildViewEmptyStyle}>No item in this category.</li>
-                )}
+                {items.map((item, index) => (
+                  <BuildItemRow
+                    key={`${category}-${item.id}-${index}`}
+                    item={item}
+                    showPriceChange
+                  />
+                ))}
               </ul>
             );
           })}
@@ -187,28 +211,72 @@ export function BuildView() {
 
             <span className={buildLargePriceStyle}>{"₹" + total.toLocaleString("en-IN")}</span>
           </p>
-          <p className={compatibilityDisclaimerStyle}>
-            Please read about compatibility of motherboards and CPUs before finalizing your build.
-            First check the type of CPU socket that the motherboard supports for eg. AMD Socket AM5
-            / Intel Socket 1851 and also check the "Supported CPUs" lists on the mobo manufacturers'
-            website.{" "}
-            <a
-              href="https://www.gigabyte.com/Motherboard/B550M-C/support#Support-Cpu-Support"
-              target="_blank"
-              rel="noreferrer"
-            >
-              An example
-              <span className={visuallyHidden}> (opens in a new tab)</span>
-              <ArrowUpRight
-                size={20}
-                strokeWidth={1}
-                style={{ marginTop: "0.1rem" }}
-                aria-hidden="true"
-              />
-            </a>
-          </p>
+          <p className={barcode}>{publishedBuild.id}</p>
+          <BuildDisclaimers />
         </div>
       </section>
+
+      <div className={buildViewActionSectionStyle}>
+        <div className={buildViewActionBarStyle}>
+          <button
+            type="button"
+            className={publishButtonStyle}
+            disabled={!canUseBuild}
+            aria-disabled={!canUseBuild}
+            aria-describedby={hasUnavailableComponents ? "build-view-disclaimer" : undefined}
+            title={
+              canUseBuild
+                ? undefined
+                : "This build is more than a week old and can no longer be copied."
+            }
+            onClick={handleUseBuild}
+          >
+            Import this build
+            <Import size={20} strokeWidth={1.5} aria-hidden="true" />
+          </button>
+
+          <button
+            type="button"
+            className={copyLinkButtonStyle}
+            onClick={() => void handleCopyLink()}
+          >
+            {copied === "link" ? "Copied!" : "Copy link"}
+            {copied === "link" ? (
+              <Check size={20} strokeWidth={1.5} aria-hidden="true" />
+            ) : (
+              <Link2 size={20} strokeWidth={1.5} aria-hidden="true" />
+            )}
+          </button>
+
+          <button
+            type="button"
+            className={copyMarkdownButtonStyle}
+            onClick={() => void handleCopyAsMarkdown()}
+          >
+            {copied === "markdown" ? "Copied!" : "Copy as markdown"}
+            {copied === "markdown" ? (
+              <ClipboardCheck size={20} strokeWidth={1.5} aria-hidden="true" />
+            ) : (
+              <ClipboardCopy size={20} strokeWidth={1.5} aria-hidden="true" />
+            )}
+          </button>
+
+          <span role="status" className={visuallyHidden}>
+            {copied === "link"
+              ? "Link copied to clipboard"
+              : copied === "markdown"
+                ? "Build copied to clipboard as markdown"
+                : ""}
+          </span>
+        </div>
+
+        {hasUnavailableComponents && (
+          <p id="build-view-disclaimer" className={buildViewDisclaimerStyle} role="note">
+            Components no longer found in the database in the past week will not be copied into your
+            build.
+          </p>
+        )}
+      </div>
     </>
   );
 }

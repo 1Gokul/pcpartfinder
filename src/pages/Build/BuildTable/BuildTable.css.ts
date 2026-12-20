@@ -28,7 +28,8 @@ const buildNameInputBaseStyle = style([
   inputFieldStyle,
   {
     display: "block",
-    width: "100%",
+    width: "30ch",
+    maxWidth: "100%",
     margin: "1.5rem auto",
     paddingInline: "0rem",
     textAlign: "center",
@@ -43,7 +44,6 @@ const buildNameInputBaseStyle = style([
     },
     "@media": {
       [breakpoints.tablet]: {
-        maxWidth: "32rem",
         paddingInline: "1.25rem",
       },
     },
@@ -139,8 +139,14 @@ export const buildLargePriceStyle = style([
 
 export const barcode = style({
   fontFamily: barcodeFont,
-  fontSize: "5rem",
-  lineHeight: 0.75,
+  fontSize: "clamp(0.5rem, 2.75vw, 2.25rem)",
+  lineHeight: 1,
+  maxWidth: "100%",
+  margin: "1.5rem auto 0",
+  overflow: "hidden",
+  textAlign: "center",
+  whiteSpace: "nowrap",
+  color: vars.colour.primary,
 });
 
 export const compatibilityDisclaimerStyle = style({

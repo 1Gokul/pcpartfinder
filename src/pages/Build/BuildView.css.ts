@@ -48,13 +48,6 @@ export const buildViewWarningStyle = style({
   },
 });
 
-export const buildViewEmptyStyle = style({
-  padding: "1rem",
-  lineHeight: 2,
-  color: vars.colour.muted,
-  fontStyle: "italic",
-});
-
 export const buildViewActionsStyle = style({
   display: "flex",
   flexWrap: "wrap",
@@ -63,27 +56,26 @@ export const buildViewActionsStyle = style({
   marginBottom: "2rem",
 });
 
-export const buildUseButtonWrapperStyle = style({
-  display: "inline-flex",
-  flexDirection: "column",
-  alignItems: "center",
-  gap: "0.5rem",
+export const buildViewActionSectionStyle = style({
+  marginTop: "2.5rem",
 });
 
-export const buildUseHintStyle = style({
+export const buildViewActionBarStyle = style([
+  buildViewActionsStyle,
+  {
+    alignItems: "center",
+    paddingInline: "1rem",
+    marginBottom: 0,
+  },
+]);
+
+export const buildViewDisclaimerStyle = style({
   maxWidth: "60ch",
+  margin: "1rem auto 0",
+  paddingInline: "1rem",
   color: vars.colour.red,
   fontSize: "0.875rem",
   lineHeight: 1.4,
   textAlign: "center",
   textWrap: "pretty",
-  visibility: "hidden",
-  selectors: {
-    [`${buildUseButtonWrapperStyle}:hover &`]: {
-      visibility: "visible",
-    },
-    [`${buildUseButtonWrapperStyle}:focus-within &`]: {
-      visibility: "visible",
-    },
-  },
 });
