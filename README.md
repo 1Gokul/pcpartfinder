@@ -22,7 +22,7 @@ Built with Vite, React, Vanilla extract and Wouter.
 
 ## License
 
-MIT. See [LICENSE](LICENSE).
+GNU GPL v3.0. See [LICENSE](LICENSE).
 
 ## Disclaimer
 
