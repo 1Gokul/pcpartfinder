@@ -102,7 +102,7 @@ export function DesignSystem() {
         <div className={styles.stackStyle}>
           <p className={styles.introStyle}>
             The main font used for headings and body is Mona Sans. I liked how round and thin the
-            letters were.
+            glyphs were.
           </p>
           <div className={styles.typeRowStyle}>
             <span className={styles.displayStyle}>Display heading</span>
@@ -145,15 +145,16 @@ export function DesignSystem() {
           <p className={styles.introStyle}>
             I chose{" "}
             <a
-              href="https://commitmono.com/"
+              href="https://departuremono.com/"
               target="_blank"
               rel="noreferrer"
               className={styles.linkStyle}
             >
-              Commit Mono
+              Departure Mono
               <span className={visuallyHidden}> (opens in a new tab)</span>
             </a>{" "}
-            for prices, specs and identifiers. The glyphs look great when bold especially.
+            for prices, specs and identifiers. This is a very cool-looking pixel font. It looks perfect on
+            the paper bill in the build page.
           </p>
           <div className={styles.stackStyle}>
             <div className={styles.monospaceRowStyle}>

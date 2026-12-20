@@ -51,7 +51,6 @@ const buildActionButtonStyle = style([
   },
 ]);
 
-/** Primary action: keeps the green search-button colour. */
 export const publishButtonStyle = style([buildActionButtonStyle]);
 
 /** Secondary action: same shape, no fill colour. */

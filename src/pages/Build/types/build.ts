@@ -5,5 +5,7 @@ export type CreateBuildPayload = {
   build: BuildAtomType;
 };
 
-/** A build as returned by the API once it has been published. */
-export type PublishedBuild = CreateBuildPayload & { id: string };
+export type PublishedBuild = CreateBuildPayload & {
+  id: string;
+  createdAt?: string | null;
+};
